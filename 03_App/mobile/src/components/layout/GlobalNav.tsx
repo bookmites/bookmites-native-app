@@ -6,16 +6,16 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppText } from "@/components/ui/AppText";
 import { colors, spacing, typography } from "@/design/tokens";
 
+import { LastBookNavItem } from "./LastBookNavItem";
 import { useLastOpenedBook } from "./useLastOpenedBook";
 
-type NavItemConfig = {
+type StandardNavItemConfig = {
   key: string;
   label: string;
   href: Href;
   icon: keyof typeof Ionicons.glyphMap;
   iconActive: keyof typeof Ionicons.glyphMap;
   match: (pathname: string) => boolean;
-  onPress?: () => void;
 };
 
 const HOME_HREF = "/" as Href;
@@ -64,62 +64,39 @@ function NavItem({
   );
 }
 
+const standardItems: StandardNavItemConfig[] = [
+  {
+    key: "home",
+    label: "Home",
+    href: HOME_HREF,
+    icon: "home-outline",
+    iconActive: "home",
+    match: isHomePath,
+  },
+  {
+    key: "library",
+    label: "Library",
+    href: LIBRARY_HREF,
+    icon: "library-outline",
+    iconActive: "library",
+    match: (path) => normalizePath(path) === "/bookmites-library",
+  },
+  {
+    key: "notebook",
+    label: "Notebook",
+    href: NOTEBOOK_HREF,
+    icon: "document-text-outline",
+    iconActive: "document-text",
+    match: (path) => normalizePath(path) === "/notebook",
+  },
+];
+
 export function GlobalNav() {
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
-  const { lastBookId } = useLastOpenedBook();
+  const { lastBook } = useLastOpenedBook();
 
-  const items: NavItemConfig[] = [];
-
-  if (lastBookId) {
-    items.push({
-      key: "last",
-      label: "Last",
-      href: "/reader",
-      icon: "book-outline",
-      iconActive: "book",
-      match: () => false,
-      onPress: () => {
-        router.push({
-          pathname: "/reader",
-          params: { bookId: lastBookId },
-        });
-      },
-    });
-  }
-
-  items.push(
-    {
-      key: "home",
-      label: "Home",
-      href: HOME_HREF,
-      icon: "home-outline",
-      iconActive: "home",
-      match: isHomePath,
-    },
-    {
-      key: "library",
-      label: "Library",
-      href: LIBRARY_HREF,
-      icon: "library-outline",
-      iconActive: "library",
-      match: (path) => normalizePath(path) === "/bookmites-library",
-    },
-    {
-      key: "notebook",
-      label: "Notebook",
-      href: NOTEBOOK_HREF,
-      icon: "document-text-outline",
-      iconActive: "document-text",
-      match: (path) => normalizePath(path) === "/notebook",
-    },
-  );
-
-  function onNavPress(item: NavItemConfig) {
-    if (item.onPress) {
-      item.onPress();
-      return;
-    }
+  function onStandardNavPress(item: StandardNavItemConfig) {
     const normalizedPath = normalizePath(pathname);
     if (item.match(normalizedPath)) {
       return;
@@ -127,25 +104,42 @@ export function GlobalNav() {
     router.replace(item.href);
   }
 
+  function openLastBook() {
+    if (!lastBook) {
+      return;
+    }
+    router.push({
+      pathname: "/reader",
+      params: { bookId: lastBook.bookId },
+    });
+  }
+
   return (
     <View
       style={[
         styles.bar,
         {
-          paddingBottom: Math.max(insets.bottom, spacing.sm),
+          paddingBottom: Math.max(insets.bottom, spacing.xs),
         },
       ]}
     >
-      {items.map((item) => (
+      {standardItems.map((item) => (
         <NavItem
           key={item.key}
           label={item.label}
           active={item.match(pathname)}
           icon={item.icon}
           iconActive={item.iconActive}
-          onPress={() => onNavPress(item)}
+          onPress={() => onStandardNavPress(item)}
         />
       ))}
+      {lastBook ? (
+        <LastBookNavItem
+          bookId={lastBook.bookId}
+          title={lastBook.title}
+          onPress={openLastBook}
+        />
+      ) : null}
     </View>
   );
 }
@@ -157,8 +151,11 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
     borderTopWidth: StyleSheet.hairlineWidth,
     backgroundColor: colors.surface,
-    paddingTop: spacing.sm,
-    paddingHorizontal: spacing.xs,
+    paddingTop: spacing.xs,
+    paddingHorizontal: spacing.md,
+    overflow: "visible",
+    zIndex: 10,
+    elevation: 10,
   },
   navItem: {
     flex: 1,

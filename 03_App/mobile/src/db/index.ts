@@ -16,6 +16,7 @@ export {
 export {
   getLastOpenedBookId,
   getReaderFontSizeTier,
+  getValidLastOpenedBook,
   getValidLastOpenedBookId,
   setLastOpenedBookId,
   setReaderFontSizeTier,
