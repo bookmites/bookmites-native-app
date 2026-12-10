@@ -39,3 +39,4 @@ app-example
 
 # generated reader WebView bundle (npm run build:reader)
 src/services/epub/injected/generated/
+.DS_Store
