@@ -4,6 +4,8 @@ export const colors = {
   textPrimary: "#1a1a1a",
   textSecondary: "#5c5c5c",
   accent: "#000000",
+  /** Stub cover when no jacket art (nav, lists). */
+  bookPlaceholder: "#000000",
   border: "#e2e0da",
   /** Reader chrome `nav` mode: area behind the scaled page card. */
   readerNavShell: "#e4e9ed",
@@ -18,6 +20,22 @@ export const readerNavSurfaceShadow = {
   radius: 12,
   elevation: 5,
 } as const;
+
+/** GlobalNav “Last book” cover: fraction of cover height above the bar top edge. */
+export const globalNavLastCoverPeekRatio = 0.25;
+
+/** Width of last-book cover relative to its tab slot (centered). */
+export const globalNavLastCoverSlotWidthRatio = 0.7;
+
+export const globalNavLastCoverShadow = {
+  color: "#1a1a1a",
+  offset: { width: 0, height: 3 },
+  opacity: 0.18,
+  radius: 6,
+  elevation: 4,
+} as const;
+
+export const bookCoverBorderRadius = 4;
 
 export const spacing = {
   xs: 4,

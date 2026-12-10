@@ -88,8 +88,13 @@ export async function setLastOpenedBookId(bookId: string): Promise<void> {
     });
 }
 
+export type ValidLastOpenedBook = {
+  bookId: string;
+  title: string;
+};
+
 /** Last-opened book when the row still exists and `file_on_device` is set. */
-export async function getValidLastOpenedBookId(): Promise<string | null> {
+export async function getValidLastOpenedBook(): Promise<ValidLastOpenedBook | null> {
   const bookId = await getLastOpenedBookId();
   if (!bookId) {
     return null;
@@ -98,5 +103,10 @@ export async function getValidLastOpenedBookId(): Promise<string | null> {
   if (!book || book.fileOnDevice !== 1) {
     return null;
   }
-  return bookId;
+  return { bookId: book.bookId, title: book.title };
+}
+
+export async function getValidLastOpenedBookId(): Promise<string | null> {
+  const last = await getValidLastOpenedBook();
+  return last?.bookId ?? null;
 }

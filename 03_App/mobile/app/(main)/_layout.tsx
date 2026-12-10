@@ -17,6 +17,7 @@ export default function MainLayout() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    overflow: "visible",
   },
   content: {
     flex: 1,

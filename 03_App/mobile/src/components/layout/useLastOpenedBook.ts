@@ -1,14 +1,14 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 
-import { getValidLastOpenedBookId } from "@/db/readerSettings";
+import { getValidLastOpenedBook, type ValidLastOpenedBook } from "@/db/readerSettings";
 
 export function useLastOpenedBook() {
-  const [bookId, setBookId] = useState<string | null>(null);
+  const [lastBook, setLastBook] = useState<ValidLastOpenedBook | null>(null);
 
   const reload = useCallback(async () => {
-    const id = await getValidLastOpenedBookId();
-    setBookId(id);
+    const book = await getValidLastOpenedBook();
+    setLastBook(book);
   }, []);
 
   useFocusEffect(
@@ -17,5 +17,9 @@ export function useLastOpenedBook() {
     }, [reload]),
   );
 
-  return { lastBookId: bookId, reloadLastBook: reload };
+  return {
+    lastBook,
+    lastBookId: lastBook?.bookId ?? null,
+    reloadLastBook: reload,
+  };
 }
