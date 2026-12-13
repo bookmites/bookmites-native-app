@@ -2,14 +2,33 @@ export const colors = {
   background: "#f8f7f4",
   surface: "#ffffff",
   textPrimary: "#1a1a1a",
-  textSecondary: "#5c5c5c",
+  textSecondary: "#3c3d47",
+  textTertiary: "#70727c",
   accent: "#000000",
   /** Stub cover when no jacket art (nav, lists). */
   bookPlaceholder: "#000000",
   border: "#e2e0da",
   /** Reader chrome `nav` mode: area behind the scaled page card. */
   readerNavShell: "#e4e9ed",
+  /** Cool gray shell / chapter nav (same value as readerNavShell). */
+  backgroundTertiary: "#e4e9ed",
+  /** Chapter nav button border — hue aligned with backgroundTertiary. */
+  borderTertiary: "#cdd5dc",
 } as const;
+
+export const chapterNavOverscrollMinTopPx = 8;
+
+export const chapterNavSurfaceWidthScaleMin = 0.9;
+
+export const chapterNavButtonShadow = {
+  color: "#101828",
+  offset: { width: 0, height: 1 },
+  opacity: 0.12,
+  radius: 3,
+  elevation: 2,
+} as const;
+
+export const chapterNavButtonBorderRadius = 8;
 
 export const readerNavSurfaceRadius = 8;
 
@@ -66,7 +85,22 @@ export const typography = {
     fontWeight: "400" as const,
     lineHeight: 20,
   },
+  /** Figma UI/Caption — chapter nav label line. */
+  uiCaption: {
+    fontSize: 13,
+    fontWeight: "400" as const,
+    lineHeight: 16,
+  },
+  /** Figma UI/Body/Body-1 — chapter title on nav button. */
+  uiBody1: {
+    fontSize: 17,
+    fontWeight: "400" as const,
+    lineHeight: 22,
+  },
 } as const;
+
+/** Pull distance (px) to fully reveal a chapter nav button and fully narrow the sheet. */
+export const chapterNavOverscrollRevealPx = 96;
 
 /**
  * Collapsed chrome containers during read → nav animation (`overflow: hidden` on wrapper).

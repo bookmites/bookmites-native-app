@@ -1,4 +1,4 @@
-import { openExtractedEpub, type Epub } from "@/services/epub";
+import { buildSpineLabels, openExtractedEpub, type Epub } from "@/services/epub";
 
 import { loadStoredProgressCfi } from "./progressStorage";
 import { getBookOrThrow, resolveBookSourceUri } from "./resolveBookSource";
@@ -8,6 +8,8 @@ export type ReaderBook = {
   bookId: string;
   title: string;
   epub: Epub;
+  /** Display label per spine index (TOC / fallbacks). */
+  spineLabels: string[];
   /** Extracted root (`file://`, trailing slash). The WebView may read only below it. */
   rootUri: string;
 };
@@ -22,8 +24,9 @@ export async function openReaderBook(bookId: string): Promise<OpenedReaderBook> 
   const row = await getBookOrThrow(bookId);
   const sourceUri = await resolveBookSourceUri(row);
   const { epub, rootUri } = await openExtractedEpub(bookId, sourceUri);
+  const spineLabels = await buildSpineLabels(epub);
   const initialCfi = await loadStoredProgressCfi(bookId);
 
-  const book: ReaderBook = { bookId, title: row.title, epub, rootUri };
+  const book: ReaderBook = { bookId, title: row.title, epub, spineLabels, rootUri };
   return initialCfi ? { book, initialCfi } : { book };
 }

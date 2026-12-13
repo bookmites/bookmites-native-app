@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
-    backgroundColor: colors.readerNavShell,
+    backgroundColor: colors.backgroundTertiary,
   },
   iconButton: {
     padding: spacing.sm,

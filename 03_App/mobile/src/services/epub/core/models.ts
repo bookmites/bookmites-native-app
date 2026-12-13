@@ -10,6 +10,8 @@ export interface ManifestItem {
     id: string
     href: string
     mediaType: string
+    /** EPUB 3 manifest `properties` (space-separated tokens), when present. */
+    properties?: string
 }
 
 export interface Manifest {

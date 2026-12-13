@@ -32,6 +32,13 @@ export interface InjectedHighlight {
     color: string
 }
 
+export interface ChapterOverscrollConfig {
+    previous: boolean
+    next: boolean
+    revealPx: number
+    minTopPx: number
+}
+
 export interface PreloadParams {
     /** 0-based spine index of the document this script is meant for. */
     spineIndex: number
@@ -45,6 +52,7 @@ export interface PreloadParams {
     layout: EpubPaginationConfig
     target: ReaderTarget
     highlights: InjectedHighlight[]
+    chapterOverscroll?: ChapterOverscrollConfig
 }
 
 /** App → WebView. */
@@ -55,6 +63,8 @@ export type ReaderCommand =
     | { type: 'select'; range: AddressRange }
     | { type: 'clearSelection' }
     | { type: 'setTextSelectionEnabled'; enabled: boolean }
+    | { type: 'setChapterOverscrollEnabled'; config: ChapterOverscrollConfig | null }
+    | { type: 'setDocumentScrollLocked'; locked: boolean }
 
 /** WebView → app. */
 export type ReaderMessage =
@@ -63,4 +73,19 @@ export type ReaderMessage =
     | { type: 'selection'; spineIndex: number; range: AddressRange | null; text: string }
     | { type: 'highlightTap'; spineIndex: number; id: string }
     | { type: 'contentTap'; spineIndex: number }
+    | {
+          type: 'chapterOverscroll'
+          spineIndex: number
+          previous: number
+          next: number
+      }
+    | {
+          type: 'scrollEdge'
+          spineIndex: number
+          atTop: boolean
+          atBottom: boolean
+          scrollY: number
+          viewportHeight: number
+          scrollHeight: number
+      }
     | { type: 'log'; level: 'info' | 'warn' | 'error'; message: string }

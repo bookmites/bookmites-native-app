@@ -298,6 +298,20 @@ export class Epub {
         }
     }
 
+    /** Read a file path relative to the OPF directory (e.g. `toc.xhtml`). */
+    async readOebpsFile(relativeHref: string): Promise<string | null> {
+        const trimmed = relativeHref.trim()
+        if (!trimmed) {
+            return null
+        }
+        const absolutePath = this._joinPath(this.rootPath, this._opfDirectory(), trimmed)
+        try {
+            return await this._readFile(absolutePath)
+        } catch {
+            return null
+        }
+    }
+
     async spineFile(index: number): Promise<string | null> {
         const filePath = this.spineFilePath(index)
         if (!filePath) {

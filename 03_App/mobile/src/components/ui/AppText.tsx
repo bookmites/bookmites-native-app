@@ -3,16 +3,19 @@ import { StyleSheet, Text } from "react-native";
 
 import { colors, typography } from "@/design/tokens";
 
-type AppTextVariant = "title" | "body" | "caption";
+type AppTextVariant = "title" | "body" | "caption" | "uiCaption" | "uiBody1";
 
 type AppTextProps = TextProps & {
   variant?: AppTextVariant;
   muted?: boolean;
+  /** Muted caption (tertiary text token). */
+  tertiary?: boolean;
 };
 
 export function AppText({
   variant = "body",
   muted = false,
+  tertiary = false,
   style,
   ...rest
 }: AppTextProps) {
@@ -22,6 +25,7 @@ export function AppText({
         styles.base,
         styles[variant],
         muted && styles.muted,
+        tertiary && styles.tertiary,
         style,
       ]}
       {...rest}
@@ -36,7 +40,12 @@ const styles = StyleSheet.create({
   title: typography.title,
   body: typography.body,
   caption: typography.caption,
+  uiCaption: typography.uiCaption,
+  uiBody1: typography.uiBody1,
   muted: {
     color: colors.textSecondary,
+  },
+  tertiary: {
+    color: colors.textTertiary,
   },
 });
