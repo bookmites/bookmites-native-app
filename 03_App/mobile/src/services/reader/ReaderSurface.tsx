@@ -12,7 +12,11 @@ import { ActivityIndicator, Linking, Platform, StyleSheet, View, type ViewStyle 
 import WebView, { type WebViewMessageEvent } from "react-native-webview";
 import type { ShouldStartLoadRequest } from "react-native-webview/lib/WebViewTypes";
 
-import { colors } from "@/design/tokens";
+import {
+  chapterNavOverscrollMinTopPx,
+  chapterNavOverscrollRevealPx,
+  colors,
+} from "@/design/tokens";
 import {
   cfiFromBodyAddress,
   parseCfiLocation,
@@ -30,6 +34,7 @@ import {
   type ReaderMessage,
   type ReaderTarget,
 } from "@/services/epub/injected/protocol";
+import { scrollEdgesFromMetrics } from "@/services/epub/injected/chapterNavMetrics";
 
 import type { ReaderBook } from "./openReaderBook";
 
@@ -61,6 +66,10 @@ export type ReaderSurfaceHandle = {
   /** Selects the range (e.g. an existing highlight) so the user can adjust it. */
   selectCfi(cfi: string): void;
   clearSelection(): void;
+  /** Scroll the spine document by CSS pixels (positive = toward later text). */
+  scrollBy(deltaY: number): void;
+  /** Coast the spine document after an overlay-owned swipe into the chapter. */
+  fling(velocityY: number): void;
 };
 
 export type ReaderSurfaceProps = {
@@ -78,6 +87,9 @@ export type ReaderSurfaceProps = {
   onContentTap?: () => void;
   /** When false (nav chrome), in-document selection/highlight is disabled. */
   textSelectionEnabled?: boolean;
+  chapterOverscrollEnabled?: { previous: boolean; next: boolean };
+  onScrollEdge?: (atTop: boolean, atBottom: boolean) => void;
+  documentScrollLocked?: boolean;
   /** A link inside the book points at another spine document. */
   onNavigate?: (spineIndex: number, target: ReaderTarget) => void;
   onError?: (message: string) => void;
@@ -165,6 +177,9 @@ export const ReaderSurface = memo(function ReaderSurface({
   textSelectionEnabled = true,
   onNavigate,
   onError,
+  chapterOverscrollEnabled,
+  onScrollEdge,
+  documentScrollLocked = false,
   style,
   ref,
 }: ReaderSurfaceProps) {
@@ -196,6 +211,8 @@ export const ReaderSurface = memo(function ReaderSurface({
   // Native menus report the action after the selection may already be collapsing, so keep
   // the last non-empty selection the document reported.
   const lastSelectionRef = useRef<ReaderSelection | null>(null);
+  const jsScrollRef = useRef({ y: 0, viewport: 0, height: 0 });
+  const nativeScrollRef = useRef({ y: 0, viewport: 0, height: 0 });
 
   const loadTarget =
     recoveryRef.current?.loadId === loadId ? recoveryRef.current.target : location.target;
@@ -206,20 +223,40 @@ export const ReaderSurface = memo(function ReaderSurface({
     documentStateRef.current = { loadId, css, highlightsJson, nonce: location.nonce };
     lastVisibleStartRef.current = null;
     lastSelectionRef.current = null;
+    jsScrollRef.current = { y: 0, viewport: 0, height: 0 };
+    nativeScrollRef.current = { y: 0, viewport: 0, height: 0 };
   }
 
-  const injection = useMemo(
-    () =>
-      buildInjection({
-        spineIndex,
-        documentPath: documentUri ?? "",
-        css,
-        layout: {},
-        target: loadTarget,
-        highlights: spineHighlights,
-      }),
-    [spineIndex, documentUri, css, loadTarget, spineHighlights],
-  );
+  const injection = useMemo(() => {
+    const overscroll =
+      textSelectionEnabled &&
+      chapterOverscrollEnabled &&
+      (chapterOverscrollEnabled.previous || chapterOverscrollEnabled.next)
+        ? {
+            previous: chapterOverscrollEnabled.previous,
+            next: chapterOverscrollEnabled.next,
+            revealPx: chapterNavOverscrollRevealPx,
+            minTopPx: chapterNavOverscrollMinTopPx,
+          }
+        : undefined;
+    return buildInjection({
+      spineIndex,
+      documentPath: documentUri ?? "",
+      css,
+      layout: {},
+      target: loadTarget,
+      highlights: spineHighlights,
+      chapterOverscroll: overscroll,
+    });
+  }, [
+    spineIndex,
+    documentUri,
+    css,
+    loadTarget,
+    spineHighlights,
+    chapterOverscrollEnabled,
+    textSelectionEnabled,
+  ]);
 
   const latest = useRef({
     spineIndex,
@@ -234,6 +271,7 @@ export const ReaderSurface = memo(function ReaderSurface({
     textSelectionEnabled,
     onNavigate,
     onError,
+    onScrollEdge,
   });
   latest.current = {
     spineIndex,
@@ -248,6 +286,7 @@ export const ReaderSurface = memo(function ReaderSurface({
     textSelectionEnabled,
     onNavigate,
     onError,
+    onScrollEdge,
   };
 
   const send = useCallback((command: ReaderCommand) => {
@@ -265,6 +304,16 @@ export const ReaderSurface = memo(function ReaderSurface({
       },
       clearSelection() {
         send({ type: "clearSelection" });
+      },
+      scrollBy(deltaY: number) {
+        webViewRef.current?.injectJavaScript(
+          `(function(d){var s=document.scrollingElement||document.documentElement;s.scrollTop+=d;window.scrollBy(0,d);})(${String(deltaY)});true;`,
+        );
+      },
+      fling(velocityY: number) {
+        webViewRef.current?.injectJavaScript(
+          `(function(){var v=${String(velocityY / 60)};function s(){if(Math.abs(v)<0.5)return;window.scrollBy(0,v);v*=0.95;requestAnimationFrame(s);}s();})();true;`,
+        );
       },
     }),
     [send],
@@ -300,6 +349,35 @@ export const ReaderSurface = memo(function ReaderSurface({
     }
   }, [ready, textSelectionEnabled, send]);
 
+  const previousEnabled = chapterOverscrollEnabled?.previous === true;
+  const nextEnabled = chapterOverscrollEnabled?.next === true;
+
+  useEffect(() => {
+    if (!ready) {
+      return;
+    }
+    if (textSelectionEnabled && (previousEnabled || nextEnabled)) {
+      send({
+        type: "setChapterOverscrollEnabled",
+        config: {
+          previous: previousEnabled,
+          next: nextEnabled,
+          revealPx: chapterNavOverscrollRevealPx,
+          minTopPx: chapterNavOverscrollMinTopPx,
+        },
+      });
+    } else {
+      send({ type: "setChapterOverscrollEnabled", config: null });
+    }
+  }, [ready, textSelectionEnabled, previousEnabled, nextEnabled, send]);
+
+  useEffect(() => {
+    if (!ready) {
+      return;
+    }
+    send({ type: "setDocumentScrollLocked", locked: documentScrollLocked });
+  }, [ready, documentScrollLocked, send]);
+
   useEffect(() => {
     if (ready) {
       return;
@@ -315,6 +393,19 @@ export const ReaderSurface = memo(function ReaderSurface({
     lastVisibleStartRef.current = visible.start;
     latest.current.onLocationChange?.(cfiFromBodyAddress(latest.current.spineIndex, visible.start));
   }, []);
+
+  const reportMergedScroll = useCallback(
+    (sample: { y: number; viewport: number; height: number; source: "js" | "native" }) => {
+      const bucket = sample.source === "js" ? jsScrollRef : nativeScrollRef;
+      bucket.current = { y: sample.y, viewport: sample.viewport, height: sample.height };
+      const y = Math.max(jsScrollRef.current.y, nativeScrollRef.current.y);
+      const viewport = Math.max(jsScrollRef.current.viewport, nativeScrollRef.current.viewport);
+      const height = Math.max(jsScrollRef.current.height, nativeScrollRef.current.height);
+      const edges = scrollEdgesFromMetrics(y, viewport, height, 4);
+      latest.current.onScrollEdge?.(edges.atTop, edges.atBottom);
+    },
+    [],
+  );
 
   const onMessage = useCallback(
     (event: WebViewMessageEvent) => {
@@ -361,6 +452,16 @@ export const ReaderSurface = memo(function ReaderSurface({
         case "contentTap":
           current.onContentTap?.();
           return;
+        case "chapterOverscroll":
+          return;
+        case "scrollEdge":
+          reportMergedScroll({
+            y: message.scrollY,
+            viewport: message.viewportHeight,
+            height: message.scrollHeight,
+            source: "js",
+          });
+          return;
         case "log":
           if (message.level === "error") {
             console.warn(`[reader] ${message.message}`);
@@ -370,7 +471,7 @@ export const ReaderSurface = memo(function ReaderSurface({
           return;
       }
     },
-    [reportVisible],
+    [reportVisible, reportMergedScroll],
   );
 
   const onCustomMenuSelection = useCallback(
@@ -436,12 +537,27 @@ export const ReaderSurface = memo(function ReaderSurface({
     });
   }, []);
 
+  const onNativeScroll = useCallback(
+    (event: { nativeEvent: { contentOffset: { y: number }; contentSize: { height: number }; layoutMeasurement: { height: number } } }) => {
+      const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+      if (layoutMeasurement.height <= 0) {
+        return;
+      }
+      reportMergedScroll({
+        y: contentOffset.y,
+        viewport: layoutMeasurement.height,
+        height: contentSize.height,
+        source: "native",
+      });
+    },
+    [reportMergedScroll],
+  );
+
   if (!documentUri) {
     return null;
   }
 
-  return (
-    <View style={[styles.container, style]}>
+  const webView = (
       <WebView
         key={reloadKey}
         ref={webViewRef}
@@ -451,6 +567,7 @@ export const ReaderSurface = memo(function ReaderSurface({
         injectedJavaScriptBeforeContentLoaded={injection}
         injectedJavaScript={injection}
         onMessage={onMessage}
+        onScroll={onNativeScroll}
         onShouldStartLoadWithRequest={onShouldStartLoadWithRequest}
         // Local files only, and only this book's directory (iOS); no cross-file script access.
         allowFileAccess
@@ -464,6 +581,8 @@ export const ReaderSurface = memo(function ReaderSurface({
         // Our font-size tiers own text size; ignore the Android system font scale.
         textZoom={100}
         overScrollMode="never"
+        bounces={false}
+        nestedScrollEnabled
         menuItems={menuItems}
         onCustomMenuSelection={onCustomMenuSelection}
         onContentProcessDidTerminate={recover}
@@ -471,6 +590,11 @@ export const ReaderSurface = memo(function ReaderSurface({
         onError={(event) => latest.current.onError?.(event.nativeEvent.description)}
         webviewDebuggingEnabled={__DEV__}
       />
+  );
+
+  return (
+    <View style={[styles.container, style]}>
+      {webView}
       {!ready ? (
         <View style={styles.cover} pointerEvents="none">
           <ActivityIndicator color={colors.accent} />
@@ -484,11 +608,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     overflow: "hidden",
-    backgroundColor: colors.background,
+    backgroundColor: colors.surface,
   },
   webView: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.surface,
   },
   cover: {
     ...StyleSheet.absoluteFill,

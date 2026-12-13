@@ -19,3 +19,4 @@ export {
 export { CFI } from './select/cfi'
 export { cfiFromRefCode, refCodeFromCFI } from './select/refcode'
 export type { FullAddress, NodeAddress } from './select/utils'
+export { buildSpineLabels, spineIndexForManifestHref } from './navigation/spineLabels'

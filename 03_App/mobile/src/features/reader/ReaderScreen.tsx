@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, { interpolate, useAnimatedStyle } from "react-native-reanimated";
 
 import { AppText } from "@/components/ui/AppText";
@@ -21,11 +22,13 @@ import {
   type ReaderSurfaceHandle,
 } from "@/services";
 
+import { ChapterNavButton } from "./ChapterNavButton";
 import { ReaderQuoteEditBanner } from "./ReaderQuoteEditBanner";
 import { ReaderSectionBar } from "./ReaderSectionBar";
 import { ReaderSettingsModal } from "./ReaderSettingsModal";
 import { ReaderSurfaceFrame } from "./ReaderSurfaceFrame";
 import { ReaderToolbar } from "./ReaderToolbar";
+import { useChapterNavProgress } from "./useChapterNavProgress";
 import { useReaderChromeMode } from "./useReaderChromeMode";
 import { useReaderChromeTransition } from "./useReaderChromeTransition";
 
@@ -111,8 +114,59 @@ export function ReaderScreen() {
   const spineIndex = location?.spineIndex ?? 0;
   const title = state.status === "ready" ? state.book.title : (bookId ?? "");
   const inNav = chromeMode === "nav";
+  const inRead = chromeMode === "read";
+  const spineLabels = state.status === "ready" ? state.book.spineLabels : [];
+  const previousEnabled = inRead && spineIndex > 0;
+  const nextEnabled = inRead && spineIndex < spineCount - 1;
+  const previousChapterTitle = previousEnabled ? spineLabels[spineIndex - 1] : "";
+  const nextChapterTitle = nextEnabled ? spineLabels[spineIndex + 1] : "";
+  const chapterOverscrollEnabled = useMemo(
+    () => ({ previous: previousEnabled, next: nextEnabled }),
+    [nextEnabled, previousEnabled],
+  );
+  const scrollDocumentBy = useCallback((deltaY: number) => {
+    surfaceRef.current?.scrollBy(deltaY);
+  }, []);
+  const flingDocument = useCallback((velocityY: number) => {
+    surfaceRef.current?.fling(velocityY);
+  }, []);
+  const {
+    topProgress,
+    bottomProgress,
+    previousInteractive,
+    nextInteractive,
+    captureEdge,
+    sheetHeld,
+    sheetGesture,
+    onScrollEdge,
+    resetChapterNavProgress,
+  } = useChapterNavProgress({
+    enabled: inRead,
+    previousEnabled,
+    nextEnabled,
+    scrollDocumentBy,
+    flingDocument,
+    onPageTap: onContentTap,
+  });
+
+  useEffect(() => {
+    resetChapterNavProgress();
+  }, [spineIndex, chromeMode, resetChapterNavProgress]);
+
+  const onChapterNavTap = useCallback(
+    (direction: "previous" | "next") => {
+      resetChapterNavProgress();
+      if (direction === "previous") {
+        goToPreviousSection();
+      } else {
+        goToNextSection();
+      }
+    },
+    [goToNextSection, goToPreviousSection, resetChapterNavProgress],
+  );
 
   return (
+    <GestureHandlerRootView style={styles.flex}>
     <Screen padded={false}>
       {ready ? (
         <Animated.View style={toolbarChromeStyle} pointerEvents={inNav ? "auto" : "none"}>
@@ -134,7 +188,33 @@ export function ReaderScreen() {
         </AppText>
       ) : null}
 
-      <ReaderSurfaceFrame progress={chromeProgress}>
+      <ReaderSurfaceFrame
+        progress={chromeProgress}
+        topProgress={topProgress}
+        bottomProgress={bottomProgress}
+        previousInteractive={previousInteractive}
+        nextInteractive={nextInteractive}
+        sheetGesture={sheetGesture}
+        captureEdge={captureEdge}
+        previousButton={
+          inRead && previousChapterTitle ? (
+            <ChapterNavButton
+              direction="previous"
+              chapterTitle={previousChapterTitle}
+              onPress={() => onChapterNavTap("previous")}
+            />
+          ) : null
+        }
+        nextButton={
+          inRead && nextChapterTitle ? (
+            <ChapterNavButton
+              direction="next"
+              chapterTitle={nextChapterTitle}
+              onPress={() => onChapterNavTap("next")}
+            />
+          ) : null
+        }
+      >
         {ready && state.status === "ready" && location ? (
           <ReaderSurface
             ref={surfaceRef}
@@ -147,7 +227,10 @@ export function ReaderScreen() {
             onSelectionAction={onSelectionAction}
             onHighlightTap={onHighlightTapInRead}
             onContentTap={onContentTap}
-            textSelectionEnabled={chromeMode === "read"}
+            textSelectionEnabled={inRead}
+            chapterOverscrollEnabled={chapterOverscrollEnabled}
+            documentScrollLocked={sheetHeld}
+            onScrollEdge={onScrollEdge}
             onNavigate={goTo}
             onError={onError}
           />
@@ -193,10 +276,14 @@ export function ReaderScreen() {
         }}
       />
     </Screen>
+    </GestureHandlerRootView>
   );
 }
 
 const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+  },
   quoteError: {
     color: colors.textPrimary,
     paddingHorizontal: spacing.lg,

@@ -10,6 +10,12 @@ import { CFIHighlightsManagerSVG } from '../core/display/highlights'
 import { createEpubLayoutManager, type EpubLayoutManager } from '../core/display/page'
 import { CFIView, CFIViewLineHeight } from '../core/display/view'
 import { CFISelectorDOM, type CFISelectorOptions } from '../core/select/selector'
+import {
+    documentScrollHeight,
+    documentScrollTop,
+    documentViewportHeight,
+    scrollEdgesFromMetrics,
+} from './chapterNavMetrics'
 import type {
     AddressRange,
     InjectedHighlight,
@@ -24,7 +30,9 @@ export const INJECT_CLASS = '__bookmites-inject__'
 const READER_STYLE_ID = '__bookmites-reader-style__'
 const BASE_STYLE_ID = '__bookmites-base-style__'
 const SELECT_GUARD_STYLE_ID = '__bookmites-select-guard__'
+const SCROLL_LOCK_STYLE_ID = '__bookmites-scroll-lock__'
 const VIEWPORT_META_ID = '__bookmites-viewport__'
+const SCROLL_EDGE_EPSILON_PX = 4
 
 const LOCATION_THROTTLE_MS = 200
 const SELECTION_DEBOUNCE_MS = 60
@@ -42,6 +50,10 @@ const BASE_CSS = `
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+body {
+  overscroll-behavior-y: none;
 }
 `
 
@@ -71,10 +83,10 @@ const whenLaidOut = (doc: Document, win: Window) => {
 export class InDocumentReader {
     private readonly _doc: Document
     private readonly _win: Window
-    private readonly _selector: CFISelectorDOM
-    private readonly _view: ReaderView
-    private readonly _highlights: CFIHighlightsManagerSVG
-    private readonly _layout: EpubLayoutManager
+    private _selector!: CFISelectorDOM
+    private _view!: ReaderView
+    private _highlights!: CFIHighlightsManagerSVG
+    private _layout!: EpubLayoutManager
     private _highlightParams: InjectedHighlight[]
     /** Kept until the user moves, so late reflows (images, fonts) re-apply the restore. */
     private _pendingTarget: ReaderTarget | null
@@ -83,6 +95,7 @@ export class InDocumentReader {
     private _selectionTimer: ReturnType<typeof setTimeout> | null = null
     /** Nav chrome: no highlight/select; taps return to read. */
     private _textSelectionEnabled = true
+    private _edgePostFrame = 0
 
     constructor(
         private readonly _params: PreloadParams,
@@ -90,19 +103,13 @@ export class InDocumentReader {
     ) {
         this._doc = document
         this._win = window
-        const options: CFISelectorOptions = { traversalFilter: node => !(node as Element).classList?.contains(INJECT_CLASS) }
-        this._selector = new CFISelectorDOM(this._doc.body, options)
-        this._view = new ReaderView(this._doc, this._win, this._selector)
-        // Line-height rects give highlights an even band per line instead of glyph-hugging boxes.
-        this._highlights = new CFIHighlightsManagerSVG(new CFIViewLineHeight(this._doc, this._win, this._selector))
-        this._layout = createEpubLayoutManager(this._view, _params.layout)
         this._highlightParams = _params.highlights
         this._pendingTarget = _params.target
     }
 
     async start() {
         this._installHead()
-        this._layout.sync()
+        this._initContentSurface()
         this._addListeners()
 
         await whenLaidOut(this._doc, this._win)
@@ -113,6 +120,7 @@ export class InDocumentReader {
         this._paintHighlights()
         this._ready = true
         this._post({ type: 'ready', spineIndex: this._params.spineIndex, visible: this._visibleRange() })
+        this._postScrollEdge()
     }
 
     receive(command: ReaderCommand) {
@@ -139,7 +147,63 @@ export class InDocumentReader {
                 this._textSelectionEnabled = command.enabled
                 this._applyTextSelectionGuard()
                 return
+            case 'setChapterOverscrollEnabled':
+                return
+            case 'setDocumentScrollLocked':
+                this._applyScrollLock(command.locked)
+                return
         }
+    }
+
+    private _applyScrollLock(locked: boolean) {
+        if (!locked) {
+            this._doc.getElementById(SCROLL_LOCK_STYLE_ID)?.remove()
+            return
+        }
+        this._writeStyle(
+            SCROLL_LOCK_STYLE_ID,
+            `html, body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}`,
+        )
+    }
+
+    private _postScrollEdge() {
+        if (this._edgePostFrame !== 0) {
+            return
+        }
+        this._edgePostFrame = requestAnimationFrame(() => {
+            this._edgePostFrame = 0
+            const scrollY = documentScrollTop(this._doc, this._win)
+            const viewport = documentViewportHeight(this._doc, this._win)
+            const height = documentScrollHeight(this._doc)
+            const { atTop, atBottom } = scrollEdgesFromMetrics(
+                scrollY,
+                viewport,
+                height,
+                SCROLL_EDGE_EPSILON_PX,
+            )
+            this._post({
+                type: 'scrollEdge',
+                spineIndex: this._params.spineIndex,
+                atTop,
+                atBottom,
+                scrollY,
+                viewportHeight: viewport,
+                scrollHeight: height,
+            })
+        })
+    }
+
+    private _initContentSurface() {
+        const options: CFISelectorOptions = { traversalFilter: node => !isInjected(node) }
+        this._selector = new CFISelectorDOM(this._doc.body, options)
+        this._view = new ReaderView(this._doc, this._win, this._selector)
+        this._highlights = new CFIHighlightsManagerSVG(
+            new CFIViewLineHeight(this._doc, this._win, this._selector),
+        )
+        this._layout = createEpubLayoutManager(this._view, this._params.layout)
     }
 
     private _applyTextSelectionGuard() {
@@ -187,7 +251,6 @@ export class InDocumentReader {
     }
 
     private async _applyStyle(css: string) {
-        // Re-anchor on whatever was at the top of the viewport so a font change keeps place.
         const anchor = this._pendingTarget ?? this._anchorTarget()
         this._writeStyle(READER_STYLE_ID, css)
         await nextFrame()
@@ -305,7 +368,7 @@ export class InDocumentReader {
         }, { passive: true })
         this._win.addEventListener('wheel', userMoved, { passive: true })
 
-        this._win.addEventListener('touchend', (event: TouchEvent) => {
+        const endOverscroll = (event: TouchEvent) => {
             const start = touchStart
             touchStart = null
             if (!start) {
@@ -349,9 +412,24 @@ export class InDocumentReader {
                 return
             }
             this._post({ type: 'contentTap', spineIndex: this._params.spineIndex })
-        }, { passive: true })
+        }
 
-        this._win.addEventListener('scroll', () => { this._scheduleLocation() }, { passive: true })
+        this._win.addEventListener('touchend', endOverscroll, { passive: true })
+        this._win.addEventListener('touchcancel', endOverscroll, { passive: true })
+
+        this._win.addEventListener('scroll', () => {
+            this._postScrollEdge()
+            this._scheduleLocation()
+        }, { passive: true })
+        this._win.addEventListener('touchmove', () => {
+            this._postScrollEdge()
+        }, { passive: true })
+        this._win.visualViewport?.addEventListener('scroll', () => {
+            this._postScrollEdge()
+        })
+        this._win.visualViewport?.addEventListener('resize', () => {
+            this._postScrollEdge()
+        })
 
         this._doc.addEventListener('selectionchange', () => {
             if (this._selectionTimer !== null) clearTimeout(this._selectionTimer)
@@ -379,7 +457,7 @@ export class InDocumentReader {
             }
             this._highlights.reflow()
             this._scheduleLocation(0)
+            this._postScrollEdge()
         })
     }
 }
-

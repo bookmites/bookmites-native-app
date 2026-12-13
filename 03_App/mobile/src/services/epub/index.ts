@@ -14,6 +14,7 @@ export {
   type CfiLocation,
   type EpubBookInfo,
   type FullAddress,
+  buildSpineLabels,
 } from "./core";
 export { readEpubMetadata, titleFromFilename, type EpubMetadataResult } from "./readEpubMetadata";
 export { deleteExtractedEpub, ensureExtractedEpub } from "./storage/extractEpub";
