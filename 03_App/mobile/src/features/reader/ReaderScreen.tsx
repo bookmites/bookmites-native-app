@@ -14,10 +14,12 @@ import {
 } from "@/design/tokens";
 import {
   ReaderSurface,
+  isReaderFontFamily,
   isReaderFontSizeTier,
   useReaderBookQuotes,
   useReaderBookSession,
-  useReaderFontSize,
+  useReaderSettings,
+  type ReaderFontFamily,
   type ReaderFontSizeTier,
   type ReaderSurfaceHandle,
 } from "@/services";
@@ -46,7 +48,7 @@ export function ReaderScreen() {
     onLocationChange,
     onError,
   } = useReaderBookSession(bookId);
-  const { tier, setTier, css } = useReaderFontSize();
+  const { tier, setTier, fontFamily, setFontFamily, css } = useReaderSettings();
   const {
     highlights,
     editingQuoteId,
@@ -94,6 +96,13 @@ export function ReaderScreen() {
       void setTier(next);
     },
     [setTier],
+  );
+
+  const onFontFamilyChange = useCallback(
+    (next: ReaderFontFamily) => {
+      void setFontFamily(next);
+    },
+    [setFontFamily],
   );
 
   const onContentTap = useCallback(() => {
@@ -268,10 +277,16 @@ export function ReaderScreen() {
       <ReaderSettingsModal
         visible={settingsOpen && inNav}
         fontSizeTier={tier}
+        fontFamily={fontFamily}
         onClose={() => setSettingsOpen(false)}
         onFontSizeTierChange={(value) => {
           if (isReaderFontSizeTier(value)) {
             onFontSizeTierChange(value);
+          }
+        }}
+        onFontFamilyChange={(value) => {
+          if (isReaderFontFamily(value)) {
+            onFontFamilyChange(value);
           }
         }}
       />

@@ -1,0 +1,1 @@
+ALTER TABLE `reader_global_settings` ADD `font_family` text NOT NULL DEFAULT 'libre_baskerville';

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { StyleSheet, type StyleProp, type ViewStyle } from "react-native";
-import { GestureDetector, type GestureType } from "react-native-gesture-handler";
+import { GestureDetector, type ExclusiveGesture } from "react-native-gesture-handler";
 import Animated, {
   interpolate,
   interpolateColor,
@@ -26,7 +26,7 @@ type ReaderSurfaceFrameProps = {
   nextButton?: ReactNode;
   previousInteractive?: boolean;
   nextInteractive?: boolean;
-  sheetGesture?: GestureType;
+  sheetGesture?: ExclusiveGesture;
   captureEdge?: boolean;
   style?: StyleProp<ViewStyle>;
   children: ReactNode;

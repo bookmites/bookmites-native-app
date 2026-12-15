@@ -3,22 +3,26 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { AppText } from "@/components/ui/AppText";
 import { CardModal } from "@/components/ui/CardModal";
 import { spacing } from "@/design/tokens";
-import type { ReaderFontSizeTier } from "@/services";
+import type { ReaderFontFamily, ReaderFontSizeTier } from "@/services";
 
 import { ReaderSettings } from "./ReaderSettings";
 
 type ReaderSettingsModalProps = {
   visible: boolean;
   fontSizeTier: ReaderFontSizeTier;
+  fontFamily: ReaderFontFamily;
   onClose: () => void;
   onFontSizeTierChange: (tier: ReaderFontSizeTier) => void;
+  onFontFamilyChange: (family: ReaderFontFamily) => void;
 };
 
 export function ReaderSettingsModal({
   visible,
   fontSizeTier,
+  fontFamily,
   onClose,
   onFontSizeTierChange,
+  onFontFamilyChange,
 }: ReaderSettingsModalProps) {
   return (
     <CardModal visible={visible} onClose={onClose}>
@@ -40,7 +44,9 @@ export function ReaderSettingsModal({
       </View>
       <ReaderSettings
         fontSizeTier={fontSizeTier}
+        fontFamily={fontFamily}
         onFontSizeTierChange={onFontSizeTierChange}
+        onFontFamilyChange={onFontFamilyChange}
       />
     </CardModal>
   );
