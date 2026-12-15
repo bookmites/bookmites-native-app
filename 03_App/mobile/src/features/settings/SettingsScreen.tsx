@@ -8,15 +8,17 @@ import { Screen } from "@/components/ui/Screen";
 import { ReaderSettingsModal } from "@/features/reader/ReaderSettingsModal";
 import { spacing } from "@/design/tokens";
 import {
+  isReaderFontFamily,
   isReaderFontSizeTier,
-  useReaderFontSize,
+  useReaderSettings,
+  type ReaderFontFamily,
   type ReaderFontSizeTier,
 } from "@/services";
 
 import { SettingsLineItem } from "./SettingsLineItem";
 
 export function SettingsScreen() {
-  const { tier, setTier } = useReaderFontSize();
+  const { tier, setTier, fontFamily, setFontFamily } = useReaderSettings();
   const [readerSettingsOpen, setReaderSettingsOpen] = useState(false);
 
   const onFontSizeTierChange = useCallback(
@@ -24,6 +26,13 @@ export function SettingsScreen() {
       void setTier(next);
     },
     [setTier],
+  );
+
+  const onFontFamilyChange = useCallback(
+    (next: ReaderFontFamily) => {
+      void setFontFamily(next);
+    },
+    [setFontFamily],
   );
 
   return (
@@ -49,10 +58,16 @@ export function SettingsScreen() {
       <ReaderSettingsModal
         visible={readerSettingsOpen}
         fontSizeTier={tier}
+        fontFamily={fontFamily}
         onClose={() => setReaderSettingsOpen(false)}
         onFontSizeTierChange={(value) => {
           if (isReaderFontSizeTier(value)) {
             onFontSizeTierChange(value);
+          }
+        }}
+        onFontFamilyChange={(value) => {
+          if (isReaderFontFamily(value)) {
+            onFontFamilyChange(value);
           }
         }}
       />

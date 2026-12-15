@@ -15,9 +15,16 @@ export {
   DEFAULT_READER_FONT_SIZE_TIER,
   READER_FONT_SIZE_LABELS,
   READER_FONT_SIZE_TIERS,
-  buildReaderCss,
   isReaderFontSizeTier,
   type ReaderFontSizeTier,
 } from "./readerFontSizeTier";
+export {
+  DEFAULT_READER_FONT_FAMILY,
+  READER_FONT_FAMILIES,
+  READER_FONT_FAMILY_LABELS,
+  buildReaderCss,
+  isReaderFontFamily,
+  type ReaderFontFamily,
+} from "./readerFontFamily";
 export { useReaderBookSession } from "./useReaderBookSession";
-export { useReaderFontSize } from "./useReaderFontSize";
+export { useReaderSettings, useReaderFontSize } from "./useReaderSettings";

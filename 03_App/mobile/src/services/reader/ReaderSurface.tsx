@@ -16,6 +16,8 @@ import {
   chapterNavOverscrollMinTopPx,
   chapterNavOverscrollRevealPx,
   colors,
+  readerContentPaddingHorizontal,
+  readerContentPaddingVertical,
 } from "@/design/tokens";
 import {
   cfiFromBodyAddress,
@@ -243,7 +245,10 @@ export const ReaderSurface = memo(function ReaderSurface({
       spineIndex,
       documentPath: documentUri ?? "",
       css,
-      layout: {},
+      layout: {
+        paddingX: 0,
+        paddingY: readerContentPaddingVertical,
+      },
       target: loadTarget,
       highlights: spineHighlights,
       chapterOverscroll: overscroll,
@@ -593,19 +598,32 @@ export const ReaderSurface = memo(function ReaderSurface({
   );
 
   return (
-    <View style={[styles.container, style]}>
-      {webView}
-      {!ready ? (
-        <View style={styles.cover} pointerEvents="none">
-          <ActivityIndicator color={colors.accent} />
-        </View>
-      ) : null}
+    <View
+      style={[
+        styles.container,
+        { paddingHorizontal: readerContentPaddingHorizontal },
+        style,
+      ]}
+    >
+      <View style={styles.page}>
+        {webView}
+        {!ready ? (
+          <View style={styles.cover} pointerEvents="none">
+            <ActivityIndicator color={colors.accent} />
+          </View>
+        ) : null}
+      </View>
     </View>
   );
 });
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
+    overflow: "hidden",
+    backgroundColor: colors.background,
+  },
+  page: {
     flex: 1,
     overflow: "hidden",
     backgroundColor: colors.surface,

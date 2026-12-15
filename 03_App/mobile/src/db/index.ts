@@ -15,10 +15,12 @@ export {
 } from "./bookQuotes";
 export {
   getLastOpenedBookId,
+  getReaderFontFamily,
   getReaderFontSizeTier,
   getValidLastOpenedBook,
   getValidLastOpenedBookId,
   setLastOpenedBookId,
+  setReaderFontFamily,
   setReaderFontSizeTier,
 } from "./readerSettings";
 export {
