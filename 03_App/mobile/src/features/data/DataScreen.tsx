@@ -1,11 +1,16 @@
-import { router } from "expo-router";
+import { useCallback, useState } from "react";
 import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
-import { Button } from "@/components/ui/Button";
 import { Screen } from "@/components/ui/Screen";
 import { colors, spacing } from "@/design/tokens";
 
+import { DataActionsSheet } from "./DataActionsSheet";
+import { DataScreenHeader } from "./DataScreenHeader";
+import { DeleteUserDataConfirmModal } from "./DeleteUserDataConfirmModal";
+import { UserDataSaveOrShareModal } from "./UserDataSaveOrShareModal";
+import { useDeleteUserData } from "./useDeleteUserData";
+import { useDownloadUserData } from "./useDownloadUserData";
 import { useStoredData } from "./useStoredData";
 
 function DataSection({ title, body }: { title: string; body: string }) {
@@ -23,55 +28,126 @@ function DataSection({ title, body }: { title: string; body: string }) {
 
 export function DataScreen() {
   const { data, loading, error, reload } = useStoredData();
+  const [actionsOpen, setActionsOpen] = useState(false);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+
+  const onDeleteSuccess = useCallback(() => {
+    setDeleteConfirmOpen(false);
+    void reload();
+  }, [reload]);
+
+  const {
+    openChooser,
+    closeChooser,
+    chooserOpen,
+    shareToApp,
+    saveLocally,
+    exporting,
+    error: downloadError,
+  } = useDownloadUserData();
+
+  const {
+    confirmDelete,
+    deleting,
+    error: deleteError,
+    clearError: clearDeleteError,
+  } = useDeleteUserData(onDeleteSuccess);
+
+  const openDeleteConfirm = useCallback(() => {
+    clearDeleteError();
+    setDeleteConfirmOpen(true);
+  }, [clearDeleteError]);
+
+  const closeDeleteConfirm = useCallback(() => {
+    if (!deleting) {
+      setDeleteConfirmOpen(false);
+    }
+  }, [deleting]);
+
+  const onConfirmDelete = useCallback(() => {
+    void confirmDelete();
+  }, [confirmDelete]);
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <AppText variant="title">Stored data</AppText>
-        <View style={styles.headerActions}>
-          <Button label="Refresh" variant="secondary" onPress={() => void reload()} />
-          <Button label="Back" variant="secondary" onPress={() => router.back()} />
-        </View>
-      </View>
+      <View style={styles.root}>
+        <DataScreenHeader onOpenActions={() => setActionsOpen(true)} />
 
-      {error ? (
-        <AppText variant="caption" style={styles.error}>
-          {error}
+        <AppText variant="caption" muted style={styles.hint}>
+          On-screen JSON uses app field names. Downloaded backups use standard database column
+          names for portability.
         </AppText>
-      ) : null}
 
-      {loading ? (
-        <View style={styles.centered}>
-          <ActivityIndicator color={colors.accent} />
-        </View>
-      ) : data ? (
-        <ScrollView contentContainerStyle={styles.scrollContent}>
-          <DataSection title="books" body={JSON.stringify(data.books, null, 2)} />
-          <DataSection title="reading_progress" body={JSON.stringify(data.readingProgress, null, 2)} />
-          <DataSection title="book_quotes" body={JSON.stringify(data.bookQuotes, null, 2)} />
-          <DataSection
-            title="reader_global_settings"
-            body={JSON.stringify(data.readerGlobalSettings, null, 2)}
-          />
-        </ScrollView>
-      ) : null}
+        {error ? (
+          <AppText variant="caption" style={styles.message}>
+            {error}
+          </AppText>
+        ) : null}
+
+        {downloadError ? (
+          <AppText variant="caption" style={styles.message}>
+            {downloadError}
+          </AppText>
+        ) : null}
+
+        {loading ? (
+          <View style={styles.centered}>
+            <ActivityIndicator color={colors.accent} />
+          </View>
+        ) : data ? (
+          <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={styles.scrollContent}
+            keyboardShouldPersistTaps="handled"
+          >
+            <DataSection title="books" body={JSON.stringify(data.books, null, 2)} />
+            <DataSection title="reading_progress" body={JSON.stringify(data.readingProgress, null, 2)} />
+            <DataSection title="book_quotes" body={JSON.stringify(data.bookQuotes, null, 2)} />
+            <DataSection
+              title="reader_global_settings"
+              body={JSON.stringify(data.readerGlobalSettings, null, 2)}
+            />
+          </ScrollView>
+        ) : (
+          <View style={styles.scroll} />
+        )}
+
+        <DataActionsSheet
+          visible={actionsOpen}
+          onClose={() => setActionsOpen(false)}
+          onRefresh={() => void reload()}
+          onDownload={openChooser}
+          onDelete={openDeleteConfirm}
+        />
+
+        <UserDataSaveOrShareModal
+          visible={chooserOpen}
+          busy={exporting}
+          onClose={closeChooser}
+          onShare={shareToApp}
+          onSaveLocally={saveLocally}
+        />
+
+        <DeleteUserDataConfirmModal
+          visible={deleteConfirmOpen}
+          busy={deleting}
+          error={deleteError}
+          onClose={closeDeleteConfirm}
+          onConfirm={onConfirmDelete}
+        />
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: spacing.lg,
-    gap: spacing.md,
+  root: {
+    flex: 1,
   },
-  headerActions: {
-    flexDirection: "row",
-    gap: spacing.sm,
+  hint: {
+    marginBottom: spacing.md,
   },
-  error: {
+  message: {
     color: colors.textPrimary,
     marginBottom: spacing.sm,
   },
@@ -80,8 +156,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  scroll: {
+    flex: 1,
+  },
   scrollContent: {
-    paddingBottom: spacing.xl,
+    paddingBottom: spacing.lg,
     gap: spacing.lg,
   },
   section: {

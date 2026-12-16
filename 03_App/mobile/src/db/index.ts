@@ -1,6 +1,14 @@
 export { DbProvider } from "./DbProvider";
 export { getDb, db } from "./client";
-export { getBook, listBooks, upsertBook, type UpsertBookInput } from "./books";
+export {
+  getBook,
+  getBookByContentHash,
+  listBooks,
+  listImportedBooksMissingContentHash,
+  setBookContentHash,
+  upsertBook,
+  type UpsertBookInput,
+} from "./books";
 export {
   deleteReadingProgress,
   getReadingProgressCfi,

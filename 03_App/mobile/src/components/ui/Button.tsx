@@ -6,7 +6,7 @@ import { colors, spacing, typography } from "@/design/tokens";
 
 type ButtonProps = PressableProps & {
   label: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "tertiary" | "danger";
 };
 
 export function Button({ label, variant = "primary", style, ...rest }: ButtonProps) {
@@ -15,7 +15,13 @@ export function Button({ label, variant = "primary", style, ...rest }: ButtonPro
       accessibilityRole="button"
       style={(state) => [
         styles.base,
-        variant === "primary" ? styles.primary : styles.secondary,
+        variant === "primary"
+          ? styles.primary
+          : variant === "secondary"
+            ? styles.secondary
+            : variant === "danger"
+              ? styles.danger
+              : styles.tertiary,
         state.pressed && styles.pressed,
         typeof style === "function" ? style(state) : style,
       ]}
@@ -24,7 +30,13 @@ export function Button({ label, variant = "primary", style, ...rest }: ButtonPro
       <AppText
         style={[
           styles.label,
-          variant === "primary" ? styles.labelPrimary : styles.labelSecondary,
+          variant === "primary"
+            ? styles.labelPrimary
+            : variant === "secondary"
+              ? styles.labelSecondary
+              : variant === "danger"
+                ? styles.labelDanger
+                : styles.labelTertiary,
         ]}
       >
         {label}
@@ -48,6 +60,12 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderWidth: 1,
   },
+  tertiary: {
+    backgroundColor: colors.background,
+  },
+  danger: {
+    backgroundColor: colors.destructive,
+  },
   pressed: {
     opacity: 0.88,
   },
@@ -60,6 +78,16 @@ const styles = StyleSheet.create({
   },
   labelSecondary: {
     color: colors.textPrimary,
+    ...typography.body,
+    fontWeight: "600",
+  },
+  labelTertiary: {
+    color: colors.textSecondary,
+    ...typography.body,
+    fontWeight: "600",
+  },
+  labelDanger: {
+    color: colors.surface,
     ...typography.body,
     fontWeight: "600",
   },
