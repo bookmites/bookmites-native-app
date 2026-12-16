@@ -32,6 +32,7 @@ export type ExportBookQuoteRow = {
 export type ExportReaderGlobalSettingsRow = {
   id: string;
   font_size_tier: string;
+  font_family: string;
   last_opened_book_id: string | null;
   updated_at: number;
 };

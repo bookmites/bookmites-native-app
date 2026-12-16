@@ -1,5 +1,7 @@
 import { eq } from "drizzle-orm";
 
+import { DEFAULT_READER_FONT_FAMILY } from "@/services/reader/readerFontFamily";
+
 import { db, getDb } from "./client";
 import { READER_GLOBAL_SETTINGS_ID, readerGlobalSettings } from "./schema";
 
@@ -18,6 +20,7 @@ export async function resetReaderGlobalSettingsToDefaults(
     .values({
       id: READER_GLOBAL_SETTINGS_ID,
       fontSizeTier: DEFAULT_READER_FONT_SIZE_TIER,
+      fontFamily: DEFAULT_READER_FONT_FAMILY,
       lastOpenedBookId: null,
       updatedAt: now,
     })
@@ -25,6 +28,7 @@ export async function resetReaderGlobalSettingsToDefaults(
       target: readerGlobalSettings.id,
       set: {
         fontSizeTier: DEFAULT_READER_FONT_SIZE_TIER,
+        fontFamily: DEFAULT_READER_FONT_FAMILY,
         lastOpenedBookId: null,
         updatedAt: now,
       },

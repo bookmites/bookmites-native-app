@@ -64,6 +64,7 @@ export function readerGlobalSettingsRowToExport(
   return {
     id: row.id,
     font_size_tier: row.fontSizeTier,
+    font_family: row.fontFamily,
     last_opened_book_id: lastOpened,
     updated_at: row.updatedAt,
   };

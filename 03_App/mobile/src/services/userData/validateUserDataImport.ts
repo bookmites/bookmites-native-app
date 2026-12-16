@@ -1,3 +1,8 @@
+import {
+  DEFAULT_READER_FONT_FAMILY,
+  READER_FONT_FAMILIES,
+  type ReaderFontFamily,
+} from "@/services/reader/readerFontFamily";
 import { READER_FONT_SIZE_TIERS } from "@/services/reader/readerFontSizeTier";
 
 import { USER_DATA_FORMAT_VERSION, USER_DATA_TYPE } from "./constants";
@@ -142,9 +147,18 @@ function parseSettingsRow(value: unknown): ExportReaderGlobalSettingsRow {
   if (value.last_opened_book_id !== null && !isString(value.last_opened_book_id)) {
     throw new UserDataImportError("This file is missing valid reader settings.");
   }
+  const fontFamilyRaw = value.font_family;
+  let font_family: ReaderFontFamily = DEFAULT_READER_FONT_FAMILY;
+  if (fontFamilyRaw !== undefined && fontFamilyRaw !== null) {
+    if (!isString(fontFamilyRaw) || !(READER_FONT_FAMILIES as readonly string[]).includes(fontFamilyRaw)) {
+      throw new UserDataImportError("This file is missing valid reader settings.");
+    }
+    font_family = fontFamilyRaw as ReaderFontFamily;
+  }
   return {
     id: value.id,
     font_size_tier: value.font_size_tier,
+    font_family,
     last_opened_book_id: value.last_opened_book_id ?? null,
     updated_at: value.updated_at,
   };

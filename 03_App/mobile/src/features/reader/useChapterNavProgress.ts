@@ -1,7 +1,7 @@
 /* Shared values are mutated via `.value`; latest callbacks live in refs for worklets. */
 /* eslint-disable react-hooks/immutability, react-hooks/exhaustive-deps, react-hooks/refs */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Gesture, type GestureType } from "react-native-gesture-handler";
+import { Gesture, type ExclusiveGesture } from "react-native-gesture-handler";
 import {
   runOnJS,
   useAnimatedReaction,
@@ -32,7 +32,7 @@ export function useChapterNavProgress(options: {
   nextInteractive: boolean;
   captureEdge: boolean;
   sheetHeld: boolean;
-  sheetGesture: GestureType;
+  sheetGesture: ExclusiveGesture;
   onScrollEdge: (atTop: boolean, atBottom: boolean) => void;
   resetChapterNavProgress: () => void;
 } {
@@ -123,9 +123,19 @@ export function useChapterNavProgress(options: {
   }, []);
 
   const sheetGesture = useMemo(() => {
-    return Gesture.Pan()
+    const tap = Gesture.Tap()
+      .enabled(enabled)
+      .maxDuration(400)
+      .maxDistance(TAP_SLOP_PX)
+      .onEnd(() => {
+        runOnJS(tapJs)();
+      });
+
+    const pan = Gesture.Pan()
       .enabled(enabled)
       .maxPointers(1)
+      .activeOffsetY([-TAP_SLOP_PX, TAP_SLOP_PX])
+      .activeOffsetX([-TAP_SLOP_PX, TAP_SLOP_PX])
       .onStart(() => {
         lastTy.value = 0;
         movedDoc.value = false;
@@ -161,11 +171,10 @@ export function useChapterNavProgress(options: {
         if (movedDoc.value && Math.abs(event.velocityY) >= FLING_MIN_VELOCITY) {
           runOnJS(flingJs)(-event.velocityY);
         }
-        if (Math.abs(event.translationY) < TAP_SLOP_PX && Math.abs(event.translationX) < TAP_SLOP_PX) {
-          runOnJS(tapJs)();
-        }
       });
-  }, [enabled]);
+
+    return Gesture.Exclusive(tap, pan);
+  }, [enabled, tapJs, scrollJs, flingJs]);
 
   const captureEdge =
     enabled &&

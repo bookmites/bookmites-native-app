@@ -47,6 +47,7 @@ function makeRows(overrides: Partial<UserDataTableRows> = {}): UserDataTableRows
       {
         id: "global",
         fontSizeTier: "medium",
+        fontFamily: "libre_baskerville",
         lastOpenedBookId: "fixture.smoke",
         updatedAt: 3,
       },

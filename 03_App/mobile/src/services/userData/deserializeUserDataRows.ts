@@ -1,4 +1,8 @@
 import { BOOK_KINDS, READER_GLOBAL_SETTINGS_ID } from "@/db/schema";
+import {
+  DEFAULT_READER_FONT_FAMILY,
+  isReaderFontFamily,
+} from "@/services/reader/readerFontFamily";
 
 const DEFAULT_FONT_SIZE_TIER = "medium";
 
@@ -34,6 +38,7 @@ export type UserDataDbInsert = {
   readerGlobalSettings: {
     id: string;
     fontSizeTier: string;
+    fontFamily: string;
     lastOpenedBookId: string | null;
     updatedAt: number;
   };
@@ -77,9 +82,16 @@ export function deserializeUserDataForDb(file: UserDataFile): UserDataDbInsert {
       ? globalFromFile.last_opened_book_id
       : null;
 
+  const fontFamilyFromFile = globalFromFile?.font_family;
+  const fontFamily =
+    fontFamilyFromFile && isReaderFontFamily(fontFamilyFromFile)
+      ? fontFamilyFromFile
+      : DEFAULT_READER_FONT_FAMILY;
+
   const readerGlobalSettings = {
     id: READER_GLOBAL_SETTINGS_ID,
     fontSizeTier: globalFromFile?.font_size_tier ?? DEFAULT_FONT_SIZE_TIER,
+    fontFamily,
     lastOpenedBookId: lastOpened,
     updatedAt: globalFromFile?.updated_at ?? Date.now(),
   };

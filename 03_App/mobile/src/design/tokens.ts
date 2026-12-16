@@ -70,6 +70,12 @@ export const readerNavSurfaceScale = 0.8;
 
 export const readerChromeTransitionMs = 280;
 
+/** Horizontal gutter between screen edge and the reader page card (RN px). */
+export const readerContentPaddingHorizontal = spacing.lg;
+
+/** Optional in-document vertical `body` padding in the WebView (CSS px). 0 = none. */
+export const readerContentPaddingVertical = 0;
+
 export const typography = {
   title: {
     fontSize: 22,

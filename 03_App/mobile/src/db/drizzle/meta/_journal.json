@@ -47,8 +47,15 @@
     {
       "idx": 6,
       "version": "6",
+      "when": 1795500000000,
+      "tag": "0006_reader_font_family",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
       "when": 1797343454842,
-      "tag": "0006_content_hash",
+      "tag": "0007_content_hash",
       "breakpoints": true
     }
   ]

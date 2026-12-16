@@ -135,3 +135,11 @@ From the Standard Ebooks catalogue, he is interested in:
 - *Beyond Good and Evil*, *The Genealogy of Morals*, and *Thus Spake Zarathustra*, Nietzsche
 - *What's Wrong with the World*, Chesterton
 - *Darkwater*, W. E. B. Du Bois
+
+
+
+Online Places:
+- Free Media Heck Yeah: https://fmhy.net/reading#ebooks
+- Mastadon: https://mastodon.social/
+- Divisions By Zero: https://lemmy.dbzer0.com/
+  - An online anarchist-leaning forum. 
