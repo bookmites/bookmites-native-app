@@ -1,4 +1,4 @@
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const BOOK_KINDS = {
   bundledFixture: "bundled_fixture",
@@ -7,17 +7,23 @@ export const BOOK_KINDS = {
 
 export type BookKind = (typeof BOOK_KINDS)[keyof typeof BOOK_KINDS];
 
-export const books = sqliteTable("books", {
-  bookId: text("book_id").primaryKey(),
-  title: text("title").notNull(),
-  author: text("author"),
-  kind: text("kind").notNull().$type<BookKind>(),
-  fixtureKey: text("fixture_key"),
-  libraryRelativePath: text("library_relative_path"),
-  fileOnDevice: integer("file_on_device").notNull(),
-  addedAt: integer("added_at").notNull(),
-  updatedAt: integer("updated_at").notNull(),
-});
+export const books = sqliteTable(
+  "books",
+  {
+    bookId: text("book_id").primaryKey(),
+    title: text("title").notNull(),
+    author: text("author"),
+    kind: text("kind").notNull().$type<BookKind>(),
+    fixtureKey: text("fixture_key"),
+    libraryRelativePath: text("library_relative_path"),
+    /** SHA-256 hex of the whole `.epub` file; null until hashed at import or backfill. */
+    contentHash: text("content_hash"),
+    fileOnDevice: integer("file_on_device").notNull(),
+    addedAt: integer("added_at").notNull(),
+    updatedAt: integer("updated_at").notNull(),
+  },
+  (table) => [index("books_content_hash_idx").on(table.contentHash)],
+);
 
 export const readingProgress = sqliteTable("reading_progress", {
   bookId: text("book_id")

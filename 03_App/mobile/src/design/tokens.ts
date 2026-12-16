@@ -5,6 +5,7 @@ export const colors = {
   textSecondary: "#3c3d47",
   textTertiary: "#70727c",
   accent: "#000000",
+  destructive: "#b42318",
   /** Stub cover when no jacket art (nav, lists). */
   bookPlaceholder: "#000000",
   border: "#e2e0da",

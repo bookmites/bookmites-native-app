@@ -35,6 +35,7 @@
     "expo-file-system": "~57.0.7",
     "expo-linking": "~57.0.14",
     "expo-router": "~57.0.2",
+    "expo-sharing": "~57.0.27",
     "expo-sqlite": "~57.0.5",
     "expo-status-bar": "~57.0.1",
     "fast-xml-parser": "^5.12.1",

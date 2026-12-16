@@ -13,11 +13,25 @@ import {
   type ReaderFontSizeTier,
 } from "@/services";
 
+import { Snackbar } from "@/components/ui/Snackbar";
+import { useSnackbar } from "@/components/ui/useSnackbar";
+
+import { ReplaceUserDataConfirmModal } from "./ReplaceUserDataConfirmModal";
 import { SettingsLineItem } from "./SettingsLineItem";
+import { useRestoreUserData } from "@/features/data/useRestoreUserData";
 
 export function SettingsScreen() {
   const { tier, setTier } = useReaderFontSize();
   const [readerSettingsOpen, setReaderSettingsOpen] = useState(false);
+  const { snackbarMessage, snackbarVisible, showSnackbar, dismissSnackbar } = useSnackbar();
+  const {
+    startRestore,
+    confirmReplace,
+    restoring,
+    error: restoreError,
+    replaceConfirmOpen,
+    closeReplaceConfirm,
+  } = useRestoreUserData({ onSuccess: showSnackbar });
 
   const onFontSizeTierChange = useCallback(
     (next: ReaderFontSizeTier) => {
@@ -44,7 +58,31 @@ export function SettingsScreen() {
           description="Data about your reading location, and more."
           onPress={() => router.push("/data" as Href)}
         />
+        <SettingsLineItem
+          title="Restore Data"
+          description="Import a bookmites data file to restore your reading data."
+          onPress={() => void startRestore()}
+        />
       </View>
+
+      {restoreError ? (
+        <AppText variant="caption" style={styles.restoreError}>
+          {restoreError}
+        </AppText>
+      ) : null}
+
+      <ReplaceUserDataConfirmModal
+        visible={replaceConfirmOpen}
+        busy={restoring}
+        onClose={closeReplaceConfirm}
+        onConfirm={confirmReplace}
+      />
+
+      <Snackbar
+        message={snackbarMessage ?? ""}
+        visible={snackbarVisible}
+        onDismiss={dismissSnackbar}
+      />
 
       <ReaderSettingsModal
         visible={readerSettingsOpen}
@@ -70,5 +108,8 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: 0,
+  },
+  restoreError: {
+    marginBottom: spacing.sm,
   },
 });

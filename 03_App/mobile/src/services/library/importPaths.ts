@@ -6,6 +6,9 @@ export function libraryRelativePathForImport(bookId: string): string {
 }
 
 /** Absolute destination path for copy-on-import. */
-export function destinationPathForImport(bookId: string): string {
-  return resolveImportedEpubPath(libraryRelativePathForImport(bookId));
+export function destinationPathForImport(
+  bookId: string,
+  libraryRelativePath: string = libraryRelativePathForImport(bookId),
+): string {
+  return resolveImportedEpubPath(libraryRelativePath);
 }

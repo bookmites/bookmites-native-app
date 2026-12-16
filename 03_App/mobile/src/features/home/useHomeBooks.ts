@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 
 import type { BookRow } from "@/db/schema";
 import { listLibraryBooks, pickAndImportBook } from "@/services/library";
@@ -10,29 +11,20 @@ export function useHomeBooks() {
   const [error, setError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
-    const rows = await listLibraryBooks();
-    setBooks(rows);
+    setLoading(true);
+    try {
+      const rows = await listLibraryBooks();
+      setBooks(rows);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    void (async () => {
-      setLoading(true);
-      try {
-        const rows = await listLibraryBooks();
-        if (active) {
-          setBooks(rows);
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      void refresh();
+    }, [refresh]),
+  );
 
   const importBook = useCallback(async () => {
     setImporting(true);
@@ -45,6 +37,7 @@ export function useHomeBooks() {
       if (result.status === "success") {
         await refresh();
       }
+      return result;
     } finally {
       setImporting(false);
     }
@@ -56,6 +49,7 @@ export function useHomeBooks() {
     importing,
     error,
     importBook,
+    refresh,
     clearError: () => setError(null),
   };
 }
