@@ -8,15 +8,13 @@ import Animated, {
   type SharedValue,
 } from "react-native-reanimated";
 
+import { color } from "@/const/color";
+import { space, radius, elevation } from "@/const/layout";
 import {
   chapterNavOverscrollRevealPx,
   chapterNavSurfaceWidthScaleMin,
-  colors,
-  readerNavSurfaceRadius,
   readerNavSurfaceScale,
-  readerNavSurfaceShadow,
-  spacing,
-} from "@/const/tokens";
+} from "@/services/reader/readerLayoutConstants";
 
 type ReaderSurfaceFrameProps = {
   progress: SharedValue<number>;
@@ -50,10 +48,10 @@ export function ReaderSurfaceFrame({
     const readShell = interpolateColor(
       chapter,
       [0, 1],
-      [colors.background, colors.backgroundTertiary],
+      [color.light.background.neutral.subtlest.default, color.light.background.neutral.subtle.default],
     );
     return {
-      backgroundColor: interpolateColor(progress.value, [0, 1], [readShell, colors.readerNavShell]),
+      backgroundColor: interpolateColor(progress.value, [0, 1], [readShell, color.light.background.neutral.subtle.default]),
     };
   });
 
@@ -72,10 +70,10 @@ export function ReaderSurfaceFrame({
       borderRadius: interpolate(
         Math.max(progress.value, chapter),
         [0, 1],
-        [0, readerNavSurfaceRadius],
+        [0, radius.md],
       ),
-      shadowOpacity: interpolate(progress.value, [0, 1], [0, readerNavSurfaceShadow.opacity]),
-      elevation: interpolate(progress.value, [0, 1], [0, readerNavSurfaceShadow.elevation]),
+      shadowOpacity: interpolate(progress.value, [0, 1], [0, elevation.lg.shadowOpacity]),
+      elevation: interpolate(progress.value, [0, 1], [0, elevation.lg.elevation]),
     };
   });
 
@@ -147,21 +145,21 @@ const styles = StyleSheet.create({
   card: {
     flex: 1,
     overflow: "hidden",
-    backgroundColor: colors.surface,
-    shadowColor: readerNavSurfaceShadow.color,
-    shadowOffset: readerNavSurfaceShadow.offset,
-    shadowRadius: readerNavSurfaceShadow.radius,
+    backgroundColor: color.light.background.neutral.subtlest.default,
+    shadowColor: elevation.lg.shadowColor,
+    shadowOffset: elevation.lg.shadowOffset,
+    shadowRadius: elevation.lg.shadowRadius,
   },
   previousSlot: {
     position: "absolute",
-    top: spacing.sm,
+    top: space.sm,
     left: 0,
     right: 0,
     zIndex: 2,
   },
   nextSlot: {
     position: "absolute",
-    bottom: spacing.sm,
+    bottom: space.sm,
     left: 0,
     right: 0,
     zIndex: 2,

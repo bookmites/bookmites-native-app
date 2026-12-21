@@ -4,7 +4,8 @@ import { ActivityIndicator, FlatList, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { Screen } from "@/components/ui/Screen";
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 
 import { useNotebookQuotes } from "./useNotebookQuotes";
 
@@ -31,7 +32,7 @@ export function NotebookScreen() {
 
       {loading ? (
         <View style={styles.centered}>
-          <ActivityIndicator color={colors.accent} />
+          <ActivityIndicator color={color.light.icon.brand.bold.default} />
         </View>
       ) : (
         <FlatList
@@ -60,11 +61,11 @@ export function NotebookScreen() {
 
 const styles = StyleSheet.create({
   title: {
-    marginBottom: spacing.lg,
+    marginBottom: space.lg,
   },
   error: {
-    color: colors.textPrimary,
-    marginBottom: spacing.sm,
+    color: color.light.text.neutral.bold.default,
+    marginBottom: space.sm,
   },
   centered: {
     flex: 1,
@@ -80,10 +81,10 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   row: {
-    gap: spacing.xs,
-    marginBottom: spacing.lg,
-    paddingBottom: spacing.md,
+    gap: space.xs,
+    marginBottom: space.lg,
+    paddingBottom: space.md,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: color.light.border.neutral.subtle.default,
   },
 });

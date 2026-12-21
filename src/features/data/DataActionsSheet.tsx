@@ -2,7 +2,8 @@ import { Pressable, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { CardModal } from "@/components/ui/CardModal";
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 
 type DataActionsSheetProps = {
   visible: boolean;
@@ -71,18 +72,18 @@ export function DataActionsSheet({
 
 const styles = StyleSheet.create({
   content: {
-    gap: spacing.xs,
+    gap: space.xs,
   },
   row: {
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.sm,
+    paddingVertical: space.md,
+    paddingHorizontal: space.sm,
     borderRadius: 10,
   },
   rowPressed: {
-    backgroundColor: colors.background,
+    backgroundColor: color.light.background.neutral.subtle.pressed,
   },
   destructiveLabel: {
-    color: colors.destructive,
+    color: color.light.text.danger.bold.default,
     fontWeight: "600",
   },
 });

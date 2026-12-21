@@ -8,7 +8,8 @@ import { BOOK_KINDS } from "@/db/schema";
 import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
 import { Screen } from "@/components/ui/Screen";
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 
 import { Snackbar } from "@/components/ui/Snackbar";
 import { useSnackbar } from "@/components/ui/useSnackbar";
@@ -101,9 +102,9 @@ export function HomeScreen() {
             accessibilityLabel="Settings"
             onPress={openSettings}
             style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
-            hitSlop={spacing.sm}
+            hitSlop={space.sm}
           >
-            <Ionicons name="cog" size={24} color={colors.textPrimary} />
+            <Ionicons name="cog" size={24} color={color.light.icon.neutral.bold.default} />
           </Pressable>
         </View>
 
@@ -151,8 +152,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: spacing.lg,
-    gap: spacing.md,
+    marginBottom: space.lg,
+    gap: space.md,
   },
   gearButton: {
     width: GEAR_HIT_SIZE,
@@ -164,12 +165,12 @@ const styles = StyleSheet.create({
     opacity: 0.88,
   },
   error: {
-    color: colors.textPrimary,
-    marginBottom: spacing.sm,
+    color: color.light.text.neutral.bold.default,
+    marginBottom: space.sm,
   },
   footerStack: {
-    gap: spacing.sm,
-    marginTop: spacing.lg,
+    gap: space.sm,
+    marginTop: space.lg,
   },
   footerButton: {
     alignSelf: "stretch",

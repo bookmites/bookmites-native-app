@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText } from "@/components/ui/AppText";
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { elevation, space } from "@/const/layout";
 
 const DEFAULT_DURATION_MS = 4500;
 
@@ -36,7 +37,7 @@ export function Snackbar({
   }
 
   return (
-    <View pointerEvents="box-none" style={[styles.host, { bottom: insets.bottom + spacing.md }]}>
+    <View pointerEvents="box-none" style={[styles.host, { bottom: insets.bottom + space.md }]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={message}
@@ -54,26 +55,22 @@ export function Snackbar({
 const styles = StyleSheet.create({
   host: {
     position: "absolute",
-    left: spacing.lg,
-    right: spacing.lg,
+    left: space.lg,
+    right: space.lg,
     zIndex: 100,
   },
   bar: {
-    backgroundColor: colors.textPrimary,
+    backgroundColor: color.light.background.neutral.bold.default,
     borderRadius: 10,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    shadowColor: colors.textPrimary,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 4,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.md,
+    ...elevation.md,
   },
   barPressed: {
     opacity: 0.92,
   },
   text: {
-    color: colors.surface,
+    color: color.light.text.inverse.bold.default,
     textAlign: "center",
   },
 });

@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
-import { spacing } from "@/const/tokens";
+import { space } from "@/const/layout";
 
 type ReaderQuoteEditBannerProps = {
   onCancel: () => void;
@@ -23,15 +23,15 @@ const styles = StyleSheet.create({
   banner: {
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing.sm,
-    paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.sm,
+    gap: space.sm,
+    paddingHorizontal: space.lg,
+    paddingBottom: space.sm,
   },
   bannerText: {
     flex: 1,
   },
   bannerButton: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
+    paddingHorizontal: space.md,
+    paddingVertical: space.xs,
   },
 });

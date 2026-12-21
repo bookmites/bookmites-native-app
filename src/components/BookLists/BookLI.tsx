@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { AppText } from "@/components/ui/AppText";
 import type { BookRow } from "@/db/schema";
 import { BOOK_KINDS } from "@/db/schema";
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 
 import { BookCoverThumbnail } from "./BookCoverThumbnail";
 import { MissingFileBookCover } from "./MissingFileBookCover";
@@ -50,17 +51,17 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing.md,
-    borderBottomColor: colors.border,
+    gap: space.md,
+    borderBottomColor: color.light.border.neutral.subtle.default,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    paddingVertical: spacing.md,
+    paddingVertical: space.md,
   },
   pressed: {
     opacity: 0.88,
   },
   textBlock: {
     flex: 1,
-    gap: spacing.xs,
+    gap: space.xs,
   },
   addEpubHint: {
     fontStyle: "italic",

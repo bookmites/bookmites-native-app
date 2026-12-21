@@ -6,12 +6,8 @@ import Animated, { interpolate, useAnimatedStyle } from "react-native-reanimated
 
 import { AppText } from "@/components/ui/AppText";
 import { Screen } from "@/components/ui/Screen";
-import {
-  colors,
-  readerSectionBarMaxHeight,
-  readerToolbarMaxHeight,
-  spacing,
-} from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 import {
   ReaderSurface,
   isReaderFontFamily,
@@ -26,10 +22,10 @@ import {
 
 import { ChapterNavButton } from "./ChapterNavButton";
 import { ReaderQuoteEditBanner } from "./ReaderQuoteEditBanner";
-import { ReaderSectionBar } from "./ReaderSectionBar";
+import { ReaderSectionBar, readerSectionBarMaxHeight } from "./ReaderSectionBar";
 import { ReaderSettingsModal } from "./ReaderSettingsModal";
 import { ReaderSurfaceFrame } from "./ReaderSurfaceFrame";
-import { ReaderToolbar } from "./ReaderToolbar";
+import { ReaderToolbar, readerToolbarMaxHeight } from "./ReaderToolbar";
 import { useChapterNavProgress } from "./useChapterNavProgress";
 import { useReaderChromeMode } from "./useReaderChromeMode";
 import { useReaderChromeTransition } from "./useReaderChromeTransition";
@@ -252,7 +248,7 @@ export function ReaderScreen() {
             ) : null}
             {bookId && (state.status === "loading" || state.status === "idle") ? (
               <View style={styles.centered}>
-                <ActivityIndicator color={colors.accent} />
+                <ActivityIndicator color={color.light.icon.brand.bold.default} />
                 <AppText variant="body" muted>
                   Opening…
                 </AppText>
@@ -300,19 +296,19 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   quoteError: {
-    color: colors.textPrimary,
-    paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.sm,
+    color: color.light.text.neutral.bold.default,
+    paddingHorizontal: space.lg,
+    paddingBottom: space.sm,
   },
   status: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: space.lg,
   },
   centered: {
     justifyContent: "center",
     alignItems: "center",
-    gap: spacing.sm,
+    gap: space.sm,
   },
 });

@@ -12,13 +12,13 @@ import { ActivityIndicator, Linking, Platform, StyleSheet, View, type ViewStyle 
 import WebView, { type WebViewMessageEvent } from "react-native-webview";
 import type { ShouldStartLoadRequest } from "react-native-webview/lib/WebViewTypes";
 
+import { color } from "@/const/color";
 import {
-  chapterNavOverscrollMinTopPx,
   chapterNavOverscrollRevealPx,
-  colors,
+  chapterNavOverscrollMinTopPx,
   readerContentPaddingHorizontal,
   readerContentPaddingVertical,
-} from "@/const/tokens";
+} from "@/services/reader/readerLayoutConstants";
 import {
   cfiFromBodyAddress,
   parseCfiLocation,
@@ -609,7 +609,7 @@ export const ReaderSurface = memo(function ReaderSurface({
         {webView}
         {!ready ? (
           <View style={styles.cover} pointerEvents="none">
-            <ActivityIndicator color={colors.accent} />
+            <ActivityIndicator color={color.light.icon.brand.bold.default} />
           </View>
         ) : null}
       </View>
@@ -621,21 +621,21 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     overflow: "hidden",
-    backgroundColor: colors.background,
+    backgroundColor: color.light.background.neutral.subtlest.default,
   },
   page: {
     flex: 1,
     overflow: "hidden",
-    backgroundColor: colors.surface,
+    backgroundColor: color.light.background.neutral.subtlest.default,
   },
   webView: {
     flex: 1,
-    backgroundColor: colors.surface,
+    backgroundColor: color.light.background.neutral.subtlest.default,
   },
   cover: {
     ...StyleSheet.absoluteFill,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: colors.background,
+    backgroundColor: color.light.background.neutral.subtlest.default,
   },
 });

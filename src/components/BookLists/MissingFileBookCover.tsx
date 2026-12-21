@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 
-import { bookCoverBorderRadius } from "@/const/tokens";
+import { radius } from "@/const/layout";
 
 import { BookPlaceholder } from "./BookPlaceholder";
 import { BOOK_COVER_HEIGHT, BOOK_COVER_WIDTH } from "./BookCoverThumbnail";
@@ -24,7 +24,7 @@ export function MissingFileBookCover({
         {
           width,
           height,
-          borderRadius: bookCoverBorderRadius,
+          borderRadius: radius.sm,
           opacity: MISSING_FILE_COVER_OPACITY,
         },
       ]}
@@ -36,7 +36,7 @@ export function MissingFileBookCover({
         style={[
           styles.innerShadow,
           {
-            borderRadius: bookCoverBorderRadius,
+            borderRadius: radius.sm,
           },
         ]}
         pointerEvents="none"

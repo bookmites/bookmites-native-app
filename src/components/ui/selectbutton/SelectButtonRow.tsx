@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 
-import { spacing } from "@/const/tokens";
+import { space } from "@/const/layout";
 
 import { SelectButton } from "./SelectButton";
 
@@ -53,6 +53,6 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: spacing.sm,
+    gap: space.sm,
   },
 });

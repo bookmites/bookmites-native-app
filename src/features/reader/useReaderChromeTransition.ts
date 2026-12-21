@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
 
-import { readerChromeTransitionMs } from "@/const/tokens";
+import { duration } from "@/const/layout";
 
 import type { ReaderChromeMode } from "./useReaderChromeMode";
 
@@ -10,7 +10,7 @@ export function useReaderChromeTransition(chromeMode: ReaderChromeMode): SharedV
 
   useEffect(() => {
     progress.value = withTiming(chromeMode === "nav" ? 1 : 0, {
-      duration: readerChromeTransitionMs,
+      duration: duration.md,
     });
   }, [chromeMode, progress]);
 

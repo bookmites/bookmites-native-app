@@ -7,24 +7,18 @@ import {
   BOOK_COVER_WIDTH,
 } from "@/components/BookLists/BookCoverThumbnail";
 import { useBookCoverUri } from "@/components/BookLists/useBookCoverUri";
-import {
-  bookCoverBorderRadius,
-  colors,
-  globalNavLastCoverPeekRatio,
-  globalNavLastCoverShadow,
-  globalNavLastCoverSlotWidthRatio,
-  spacing,
-} from "@/const/tokens";
+import { color } from "@/const/color";
+import { space, radius, elevation } from "@/const/layout";
 
 const COVER_ASPECT = BOOK_COVER_HEIGHT / BOOK_COVER_WIDTH;
 
-const shadowStyle = {
-  shadowColor: globalNavLastCoverShadow.color,
-  shadowOffset: globalNavLastCoverShadow.offset,
-  shadowOpacity: globalNavLastCoverShadow.opacity,
-  shadowRadius: globalNavLastCoverShadow.radius,
-  elevation: globalNavLastCoverShadow.elevation,
-};
+/** Fraction of the cover's height that peeks above the nav bar's top edge. */
+const COVER_PEEK_RATIO = 0.25;
+
+/** Cover width relative to its tab slot (centered). */
+const COVER_SLOT_WIDTH_RATIO = 0.7;
+
+const shadowStyle = elevation.md;
 
 type LastBookNavItemProps = {
   bookId: string;
@@ -39,10 +33,10 @@ export function LastBookNavItem({ bookId, title, onPress }: LastBookNavItemProps
 
   const coverWidth =
     slotWidth > 0
-      ? slotWidth * globalNavLastCoverSlotWidthRatio
-      : BOOK_COVER_WIDTH * globalNavLastCoverSlotWidthRatio;
+      ? slotWidth * COVER_SLOT_WIDTH_RATIO
+      : BOOK_COVER_WIDTH * COVER_SLOT_WIDTH_RATIO;
   const coverHeight = coverWidth * COVER_ASPECT;
-  const peekAbove = coverHeight * globalNavLastCoverPeekRatio;
+  const peekAbove = coverHeight * COVER_PEEK_RATIO;
 
   return (
     <Pressable
@@ -62,7 +56,7 @@ export function LastBookNavItem({ bookId, title, onPress }: LastBookNavItemProps
             width: coverWidth,
             height: coverHeight,
             marginTop: -peekAbove,
-            marginBottom: spacing.sm,
+            marginBottom: space.sm,
           },
         ]}
       >
@@ -74,7 +68,7 @@ export function LastBookNavItem({ bookId, title, onPress }: LastBookNavItemProps
               {
                 width: coverWidth,
                 height: coverHeight,
-                borderRadius: bookCoverBorderRadius,
+                borderRadius: radius.sm,
               },
             ]}
             resizeMode="cover"
@@ -100,10 +94,10 @@ const styles = StyleSheet.create({
     opacity: 0.85,
   },
   coverShadow: {
-    backgroundColor: colors.border,
-    borderRadius: bookCoverBorderRadius,
+    backgroundColor: color.light.background.neutral.subtle.pressed,
+    borderRadius: radius.sm,
   },
   coverImage: {
-    backgroundColor: colors.border,
+    backgroundColor: color.light.background.neutral.subtle.pressed,
   },
 });

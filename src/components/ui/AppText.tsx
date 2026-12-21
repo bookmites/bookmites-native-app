@@ -1,7 +1,8 @@
 import type { TextProps } from "react-native";
 import { StyleSheet, Text } from "react-native";
 
-import { colors, typography } from "@/const/tokens";
+import { color } from "@/const/color";
+import { text } from "@/const/layout";
 
 type AppTextVariant = "title" | "body" | "caption" | "uiCaption" | "uiBody1";
 
@@ -35,17 +36,17 @@ export function AppText({
 
 const styles = StyleSheet.create({
   base: {
-    color: colors.textPrimary,
+    color: color.light.text.neutral.bold.default,
   },
-  title: typography.title,
-  body: typography.body,
-  caption: typography.caption,
-  uiCaption: typography.uiCaption,
-  uiBody1: typography.uiBody1,
+  title: text.heading.sm,
+  body: text.body.md,
+  caption: text.body.sm,
+  uiCaption: text.caption,
+  uiBody1: text.body.lg,
   muted: {
-    color: colors.textSecondary,
+    color: color.light.text.neutral.subtle.default,
   },
   tertiary: {
-    color: colors.textTertiary,
+    color: color.light.text.neutral.subtlest.default,
   },
 });

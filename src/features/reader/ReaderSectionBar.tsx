@@ -2,7 +2,8 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space, text } from "@/const/layout";
 
 type ReaderSectionBarProps = {
   spineIndex: number;
@@ -38,19 +39,27 @@ export function ReaderSectionBar({ spineIndex, spineCount, onPrevious, onNext }:
   );
 }
 
+/**
+ * Height of the section bar, for collapsing it during the read → nav animation
+ * (`overflow: hidden` on the wrapper). Mirrors the bar and button padding plus
+ * one line of button label: if it is too small, the buttons clip.
+ */
+export const readerSectionBarMaxHeight =
+  space.sm * 2 + space.md * 2 + text.label.md.lineHeight + space.xs;
+
 const styles = StyleSheet.create({
   sectionBar: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: spacing.md,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    backgroundColor: colors.backgroundTertiary,
+    gap: space.md,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.sm,
+    backgroundColor: color.light.background.neutral.subtle.default,
   },
   sectionButton: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingHorizontal: space.md,
+    paddingVertical: space.sm,
   },
   sectionButtonOutline: {
     backgroundColor: "transparent",

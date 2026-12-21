@@ -4,7 +4,8 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText } from "@/components/ui/AppText";
-import { colors, spacing, typography } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space, text } from "@/const/layout";
 
 import { LastBookNavItem } from "./LastBookNavItem";
 import { useLastOpenedBook } from "./useLastOpenedBook";
@@ -47,7 +48,8 @@ function NavItem({
   iconActive: keyof typeof Ionicons.glyphMap;
   onPress: () => void;
 }) {
-  const tint = active ? colors.textPrimary : colors.textSecondary;
+  const iconTint = active ? color.light.icon.brand.bold.selected : color.light.icon.neutral.subtle.default;
+  const labelTint = active ? color.light.text.brand.bold.selected : color.light.text.neutral.subtle.default;
 
   return (
     <Pressable
@@ -56,8 +58,8 @@ function NavItem({
       onPress={onPress}
       style={styles.navItem}
     >
-      <Ionicons name={active ? iconActive : icon} size={22} color={tint} />
-      <AppText variant="caption" style={[styles.navLabel, { color: tint }]}>
+      <Ionicons name={active ? iconActive : icon} size={22} color={iconTint} />
+      <AppText variant="caption" style={[styles.navLabel, { color: labelTint }]}>
         {label}
       </AppText>
     </Pressable>
@@ -119,7 +121,7 @@ export function GlobalNav() {
       style={[
         styles.bar,
         {
-          paddingBottom: Math.max(insets.bottom, spacing.xs),
+          paddingBottom: Math.max(insets.bottom, space.xs),
         },
       ]}
     >
@@ -148,11 +150,11 @@ const styles = StyleSheet.create({
   bar: {
     flexDirection: "row",
     alignItems: "stretch",
-    borderTopColor: colors.border,
+    borderTopColor: color.light.border.neutral.subtle.default,
     borderTopWidth: StyleSheet.hairlineWidth,
-    backgroundColor: colors.surface,
-    paddingTop: spacing.xs,
-    paddingHorizontal: spacing.md,
+    backgroundColor: color.light.background.neutral.subtlest.default,
+    paddingTop: space.xs,
+    paddingHorizontal: space.md,
     overflow: "visible",
     zIndex: 10,
     elevation: 10,
@@ -161,11 +163,10 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: spacing.xs,
-    paddingVertical: spacing.xs,
+    gap: space.xs,
+    paddingVertical: space.xs,
   },
   navLabel: {
-    fontSize: typography.caption.fontSize,
-    lineHeight: typography.caption.lineHeight,
+    ...text.label.sm,
   },
 });

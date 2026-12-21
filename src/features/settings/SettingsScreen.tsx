@@ -6,7 +6,7 @@ import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
 import { Screen } from "@/components/ui/Screen";
 import { ReaderSettingsModal } from "@/features/reader/ReaderSettingsModal";
-import { spacing } from "@/const/tokens";
+import { space } from "@/const/layout";
 import {
   isReaderFontFamily,
   isReaderFontSizeTier,
@@ -118,13 +118,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: spacing.lg,
-    gap: spacing.md,
+    marginBottom: space.lg,
+    gap: space.md,
   },
   list: {
     gap: 0,
   },
   restoreError: {
-    marginBottom: spacing.sm,
+    marginBottom: space.sm,
   },
 });

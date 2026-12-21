@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 
 type SettingsLineItemProps = {
   title: string;
@@ -28,14 +29,14 @@ export function SettingsLineItem({ title, description, onPress }: SettingsLineIt
 
 const styles = StyleSheet.create({
   row: {
-    borderBottomColor: colors.border,
+    borderBottomColor: color.light.border.neutral.subtle.default,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    paddingVertical: spacing.md,
+    paddingVertical: space.md,
   },
   pressed: {
     opacity: 0.88,
   },
   textBlock: {
-    gap: spacing.xs,
+    gap: space.xs,
   },
 });

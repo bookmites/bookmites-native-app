@@ -2,7 +2,8 @@ import type { PropsWithChildren } from "react";
 import { StyleSheet, View } from "react-native";
 import { SafeAreaView, type Edge } from "react-native-safe-area-context";
 
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 
 const DEFAULT_SAFE_AREA_EDGES: Edge[] = ["top", "bottom", "left", "right"];
 
@@ -39,18 +40,18 @@ export function Screen({
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: color.light.background.neutral.subtlest.default,
   },
   inner: {
     flex: 1,
   },
   paddedHorizontal: {
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: space.lg,
   },
   paddedTop: {
-    paddingTop: spacing.md,
+    paddingTop: space.md,
   },
   paddedBottom: {
-    paddingBottom: spacing.md,
+    paddingBottom: space.md,
   },
 });

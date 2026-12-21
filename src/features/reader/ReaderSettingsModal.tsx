@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { CardModal } from "@/components/ui/CardModal";
-import { spacing } from "@/const/tokens";
+import { space } from "@/const/layout";
 import type { ReaderFontFamily, ReaderFontSizeTier } from "@/services";
 
 import { ReaderSettings } from "./ReaderSettings";
@@ -57,14 +57,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-start",
     justifyContent: "space-between",
-    marginBottom: spacing.lg,
+    marginBottom: space.lg,
   },
   title: {
     flex: 1,
-    paddingRight: spacing.md,
+    paddingRight: space.md,
   },
   close: {
-    paddingHorizontal: spacing.xs,
+    paddingHorizontal: space.xs,
   },
   closeLabel: {
     fontSize: 28,

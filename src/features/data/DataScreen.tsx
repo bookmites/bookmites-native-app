@@ -3,7 +3,8 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { Screen } from "@/components/ui/Screen";
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 
 import { DataActionsSheet } from "./DataActionsSheet";
 import { DataScreenHeader } from "./DataScreenHeader";
@@ -92,7 +93,7 @@ export function DataScreen() {
 
         {loading ? (
           <View style={styles.centered}>
-            <ActivityIndicator color={colors.accent} />
+            <ActivityIndicator color={color.light.icon.brand.bold.default} />
           </View>
         ) : data ? (
           <ScrollView
@@ -145,11 +146,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   hint: {
-    marginBottom: spacing.md,
+    marginBottom: space.md,
   },
   message: {
-    color: colors.textPrimary,
-    marginBottom: spacing.sm,
+    color: color.light.text.neutral.bold.default,
+    marginBottom: space.sm,
   },
   centered: {
     flex: 1,
@@ -160,11 +161,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    paddingBottom: spacing.lg,
-    gap: spacing.lg,
+    paddingBottom: space.lg,
+    gap: space.lg,
   },
   section: {
-    gap: spacing.sm,
+    gap: space.sm,
   },
   sectionTitle: {
     fontWeight: "600",

@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
 import { CardModal } from "@/components/ui/CardModal";
-import { spacing } from "@/const/tokens";
+import { space } from "@/const/layout";
 
 type DeleteUserDataConfirmModalProps = {
   visible: boolean;
@@ -49,7 +49,7 @@ export function DeleteUserDataConfirmModal({
 
 const styles = StyleSheet.create({
   content: {
-    gap: spacing.md,
+    gap: space.md,
   },
   title: {
     textAlign: "center",
@@ -62,6 +62,6 @@ const styles = StyleSheet.create({
   },
   fullWidth: {
     alignSelf: "stretch",
-    marginTop: spacing.sm,
+    marginTop: space.sm,
   },
 });

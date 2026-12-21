@@ -2,7 +2,8 @@ import type { PressableProps } from "react-native";
 import { Pressable, StyleSheet } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
-import { colors, spacing, typography } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space, text } from "@/const/layout";
 
 type ButtonProps = PressableProps & {
   label: string;
@@ -49,22 +50,22 @@ const styles = StyleSheet.create({
   base: {
     alignItems: "center",
     borderRadius: 10,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.md,
   },
   primary: {
-    backgroundColor: colors.accent,
+    backgroundColor: color.light.background.brand.bold.default,
   },
   secondary: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
+    backgroundColor: color.light.background.neutral.subtlest.default,
+    borderColor: color.light.border.neutral.subtle.default,
     borderWidth: 1,
   },
   tertiary: {
-    backgroundColor: colors.background,
+    backgroundColor: color.light.background.neutral.subtlest.default,
   },
   danger: {
-    backgroundColor: colors.destructive,
+    backgroundColor: color.light.background.danger.bold.default,
   },
   pressed: {
     opacity: 0.88,
@@ -72,23 +73,19 @@ const styles = StyleSheet.create({
   label: {
   },
   labelPrimary: {
-    color: colors.surface,
-    ...typography.body,
-    fontWeight: "600",
+    color: color.light.text.inverse.bold.default,
+    ...text.label.md,
   },
   labelSecondary: {
-    color: colors.textPrimary,
-    ...typography.body,
-    fontWeight: "600",
+    color: color.light.text.neutral.bold.default,
+    ...text.label.md,
   },
   labelTertiary: {
-    color: colors.textSecondary,
-    ...typography.body,
-    fontWeight: "600",
+    color: color.light.text.neutral.subtle.default,
+    ...text.label.md,
   },
   labelDanger: {
-    color: colors.surface,
-    ...typography.body,
-    fontWeight: "600",
+    color: color.light.text.inverse.bold.default,
+    ...text.label.md,
   },
 });

@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { Modal, Pressable, StyleSheet, View, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space, radius } from "@/const/layout";
 
 type CardModalProps = {
   visible: boolean;
@@ -27,7 +28,7 @@ export function CardModal({ visible, onClose, children, cardStyle }: CardModalPr
         <View
           style={[
             styles.card,
-            { paddingBottom: Math.max(insets.bottom, spacing.lg) },
+            { paddingBottom: Math.max(insets.bottom, space.lg) },
             cardStyle,
           ]}
         >
@@ -48,13 +49,13 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.35)",
   },
   card: {
-    backgroundColor: colors.surface,
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-    borderColor: colors.border,
+    backgroundColor: color.light.background.neutral.subtle.default,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
+    borderColor: color.light.border.neutral.subtle.default,
     borderWidth: 1,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.lg,
+    paddingHorizontal: space.lg,
+    paddingTop: space.lg,
     maxHeight: "70%",
   },
 });

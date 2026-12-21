@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 
 import { db } from "./client";
 import migrations from "./drizzle/migrations";
@@ -25,7 +26,7 @@ export function DbProvider({ children }: { children: ReactNode }) {
   if (!success) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator color={colors.accent} />
+        <ActivityIndicator color={color.light.icon.brand.bold.default} />
       </View>
     );
   }
@@ -38,8 +39,8 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    paddingHorizontal: spacing.lg,
-    gap: spacing.sm,
+    paddingHorizontal: space.lg,
+    gap: space.sm,
   },
   errorDetail: {
     textAlign: "center",
