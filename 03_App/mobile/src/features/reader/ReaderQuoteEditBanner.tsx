@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
-import { spacing } from "@/design/tokens";
+import { spacing } from "@/const/tokens";
 
 type ReaderQuoteEditBannerProps = {
   onCancel: () => void;

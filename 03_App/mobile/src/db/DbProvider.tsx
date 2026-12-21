@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
-import { colors, spacing } from "@/design/tokens";
+import { colors, spacing } from "@/const/tokens";
 
 import { db } from "./client";
 import migrations from "./drizzle/migrations";

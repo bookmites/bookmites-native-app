@@ -8,7 +8,7 @@ import { BOOK_KINDS } from "@/db/schema";
 import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
 import { Screen } from "@/components/ui/Screen";
-import { colors, spacing } from "@/design/tokens";
+import { colors, spacing } from "@/const/tokens";
 
 import { Snackbar } from "@/components/ui/Snackbar";
 import { useSnackbar } from "@/components/ui/useSnackbar";

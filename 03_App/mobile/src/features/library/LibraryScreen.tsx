@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { Screen } from "@/components/ui/Screen";
-import { spacing } from "@/design/tokens";
+import { spacing } from "@/const/tokens";
 
 export function LibraryScreen() {
   return (

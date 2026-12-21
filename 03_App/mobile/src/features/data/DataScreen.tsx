@@ -3,7 +3,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { Screen } from "@/components/ui/Screen";
-import { colors, spacing } from "@/design/tokens";
+import { colors, spacing } from "@/const/tokens";
 
 import { DataActionsSheet } from "./DataActionsSheet";
 import { DataScreenHeader } from "./DataScreenHeader";

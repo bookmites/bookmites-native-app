@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
-import { colors, spacing } from "@/design/tokens";
+import { colors, spacing } from "@/const/tokens";
 
 type ReaderSectionBarProps = {
   spineIndex: number;

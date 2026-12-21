@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import type { ComponentProps } from "react";
 import { Pressable, StyleSheet } from "react-native";
 
-import { colors, spacing } from "@/design/tokens";
+import { colors, spacing } from "@/const/tokens";
 
 type IconButtonProps = {
   accessibilityLabel: string;

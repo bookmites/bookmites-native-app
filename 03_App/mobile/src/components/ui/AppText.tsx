@@ -1,7 +1,7 @@
 import type { TextProps } from "react-native";
 import { StyleSheet, Text } from "react-native";
 
-import { colors, typography } from "@/design/tokens";
+import { colors, typography } from "@/const/tokens";
 
 type AppTextVariant = "title" | "body" | "caption" | "uiCaption" | "uiBody1";
 

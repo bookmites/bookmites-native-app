@@ -7,7 +7,7 @@ import {
   chapterNavButtonShadow,
   colors,
   spacing,
-} from "@/design/tokens";
+} from "@/const/tokens";
 
 type ChapterNavButtonProps = {
   direction: "previous" | "next";

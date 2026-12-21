@@ -16,7 +16,7 @@ import {
   readerNavSurfaceScale,
   readerNavSurfaceShadow,
   spacing,
-} from "@/design/tokens";
+} from "@/const/tokens";
 
 type ReaderSurfaceFrameProps = {
   progress: SharedValue<number>;

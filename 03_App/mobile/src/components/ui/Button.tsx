@@ -2,7 +2,7 @@ import type { PressableProps } from "react-native";
 import { Pressable, StyleSheet } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
-import { colors, spacing, typography } from "@/design/tokens";
+import { colors, spacing, typography } from "@/const/tokens";
 
 type ButtonProps = PressableProps & {
   label: string;

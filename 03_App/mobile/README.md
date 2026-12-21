@@ -11,7 +11,7 @@ Expo **development build** app for Android-first epub reading. The reader is an 
 | `src/components/ui/` | Shared presentational UI |
 | `src/services/` | Adapters and non-UI logic; `services/epub/` is the epub engine ([README](src/services/epub/README.md)) |
 | `src/db/` | SQLite / Drizzle (`books`, `reading_progress`, `book_quotes`, `reader_global_settings`) |
-| `src/design/` | Tokens (colors, spacing, typography) |
+| `src/const/` | Tokens (colors, spacing, typography) |
 
 ## Commands
 
@@ -32,4 +32,4 @@ JDK **17** and `ANDROID_HOME` must be set in the shell — see [`../../00_AI-Inf
 
 ## Tickets (mobile)
 
-Baseline: [001](../../02_Tickets/001_Mobile-scaffold-and-Readium-dev-build.md) → [002](../../02_Tickets/002_Persistent-Location.md) progress → [003](../../02_Tickets/003_Books-table-v1.md) `books` schema → [004](../../02_Tickets/004_Copy-on-import-and-library-list.md) import + library list → [005](../../02_Tickets/005_Font-size.md) font size → [006](../../02_Tickets/006_Highlighting-Basics.md) BookQuotes → [007](../../02_Tickets/007_In-house-epub-reader.md) in-house reader (Readium removed). Schema/path rules: [Schema and paths](../../01_PRD-and-Guidelines/4_Schema-and-Paths.md).
+Baseline: [001](../../02_Tickets/001_Mobile-scaffold-and-Readium-dev-build.md) → [002](../../02_Tickets/002_Persistent-Location.md) progress → [003](../../02_Tickets/003_Books-table-v1.md) `books` schema → [004](../../02_Tickets/004_Copy-on-import-and-library-list.md) import + library list → [005](../../02_Tickets/005_Font-size.md) font size → [006](../../02_Tickets/006_Highlighting-Basics.md) BookQuotes → [007](../../02_Tickets/007_In-house-epub-reader.md) in-house reader (Readium removed). Schema/path rules: [Schema and paths](../../Docs/4_Schema-and-Paths.md).

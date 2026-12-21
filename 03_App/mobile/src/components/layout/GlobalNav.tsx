@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText } from "@/components/ui/AppText";
-import { colors, spacing, typography } from "@/design/tokens";
+import { colors, spacing, typography } from "@/const/tokens";
 
 import { LastBookNavItem } from "./LastBookNavItem";
 import { useLastOpenedBook } from "./useLastOpenedBook";

@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { AppText } from "@/components/ui/AppText";
 import type { BookRow } from "@/db/schema";
 import { BOOK_KINDS } from "@/db/schema";
-import { colors, spacing } from "@/design/tokens";
+import { colors, spacing } from "@/const/tokens";
 
 import { BookCoverThumbnail } from "./BookCoverThumbnail";
 import { MissingFileBookCover } from "./MissingFileBookCover";

@@ -5,7 +5,7 @@ This ticket expands what is possible with UserData. It includes:
 - Delete User Data.
 - Import (Restore) User Data.
 
-This ticket implements many of the features described in [PRD 4.0](/01_PRD-and-Guidelines/4.0_User-Data.md)
+This ticket implements many of the features described in [PRD 4.0](/Docs/4.0_User-Data.md)
 
 
 ## **Step 1: Add the book hash**
@@ -86,7 +86,7 @@ Should `bundled_fixture` rows (the smoke fixture) ever get a hash, or stay null?
 ## **Step 2: Enable Download UserData**
 
 ### Goal
-Users can export a **backup JSON file** of everything in `bookmites.db` that belongs to `UserData` (four tables), wrapped in file metadata per [PRD 4.0](/01_PRD-and-Guidelines/4.0_User-Data.md). Epubs and extracted cache are **not** included. No delete or import yet (Steps 3–4).
+Users can export a **backup JSON file** of everything in `bookmites.db` that belongs to `UserData` (four tables), wrapped in file metadata per [PRD 4.0](/Docs/4.0_User-Data.md). Epubs and extracted cache are **not** included. No delete or import yet (Steps 3–4).
 
 ### Plan
 

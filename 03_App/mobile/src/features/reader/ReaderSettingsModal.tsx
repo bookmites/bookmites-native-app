@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { CardModal } from "@/components/ui/CardModal";
-import { spacing } from "@/design/tokens";
+import { spacing } from "@/const/tokens";
 import type { ReaderFontFamily, ReaderFontSizeTier } from "@/services";
 
 import { ReaderSettings } from "./ReaderSettings";

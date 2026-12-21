@@ -236,8 +236,8 @@ minimal stub, polish later.
 
 ## Implementation notes (optional follow-ups)
 
-- After merge, consider a one-line pointer in **[Architecture](../01_PRD-and-Guidelines/3_Architecture-and-Dependencies.md)** for `(main)` + GlobalNav if the route tree change is non-obvious.
-- **[Schema and paths](../01_PRD-and-Guidelines/4_Schema-and-Paths.md)**: document `last_opened_book_id` on `reader_global_settings` when migration lands.
+- After merge, consider a one-line pointer in **[Architecture](../Docs/3_Architecture-and-Dependencies.md)** for `(main)` + GlobalNav if the route tree change is non-obvious.
+- **[Schema and paths](../Docs/4_Schema-and-Paths.md)**: document `last_opened_book_id` on `reader_global_settings` when migration lands.
 
 --------------------------------------------------
 ## **Step 2: Create Settings Page:**

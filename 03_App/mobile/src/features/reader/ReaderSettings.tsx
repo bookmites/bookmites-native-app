@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 
-import { spacing } from "@/design/tokens";
+import { spacing } from "@/const/tokens";
 import type { ReaderFontFamily, ReaderFontSizeTier } from "@/services";
 
 import { FontFamilyBlock } from "./FontFamilyBlock";

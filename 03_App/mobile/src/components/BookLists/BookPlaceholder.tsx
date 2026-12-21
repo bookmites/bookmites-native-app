@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 
-import { bookCoverBorderRadius, colors } from "@/design/tokens";
+import { bookCoverBorderRadius, colors } from "@/const/tokens";
 
 import { BOOK_COVER_HEIGHT, BOOK_COVER_WIDTH } from "./BookCoverThumbnail";
 

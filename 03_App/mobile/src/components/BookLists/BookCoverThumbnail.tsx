@@ -1,6 +1,6 @@
 import { Image, StyleSheet, View } from "react-native";
 
-import { colors } from "@/design/tokens";
+import { colors } from "@/const/tokens";
 
 import { useBookCoverUri } from "./useBookCoverUri";
 

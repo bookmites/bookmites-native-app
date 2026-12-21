@@ -1,7 +1,7 @@
 # **Overview**
 Remove all **smoke / bundled_fixture** infrastructure from The Reader. Every library book is an **imported** copy-on-import row; fresh install and hard-delete UserData yield an **empty** `books` table. No bundled epub in app assets, no migration-seeded `fixture.smoke`, no `kind` / `fixture_key` columns.
 
-Relates to [013](./013_UserData.md) (delete/import/export currently special-case smoke) and [4.1 Schema and paths](../01_PRD-and-Guidelines/4.1_Schema-and-Paths.md) (“Dev / smoke data”). **Do not implement until product is ready** — plan only.
+Relates to [013](./013_UserData.md) (delete/import/export currently special-case smoke) and [4.1 Schema and paths](../Docs/4.1_Schema-and-Paths.md) (“Dev / smoke data”). **Do not implement until product is ready** — plan only.
 
 ## **Goal**
 - Delete runtime and schema support for `bundled_fixture` and `fixture.smoke`.

@@ -50,12 +50,12 @@ Good quality AI depends on the system prompts that shape it. For a consumer for-
 --------------------------------------------------
 We'll write a full mission statement and overview of our app later. 
 
-In the meantime, you can check out a [brief overview on our overview page](./01_PRD-and-Guidelines/0_Bookmite-Reader.md).
+In the meantime, you can check out a [brief overview on our overview page](./Docs/0_Bookmite-Reader.md).
 
-In fact, the [Product Requirements Document and Guidelines Folder](./01_PRD-and-Guidelines/) has a lot of our structural documentation, including:
-- [Phases and Progress](./01_PRD-and-Guidelines/1_Phases-and-Progress.md)
-- [Design Philosophy](./01_PRD-and-Guidelines/2_Design-Philosophy.md)
-- [Architecture and Dependencies](./01_PRD-and-Guidelines/3_Architecture-and-Dependencies.md)
+In fact, the [Product Requirements Document and Guidelines Folder](./Docs/) has a lot of our structural documentation, including:
+- [Phases and Progress](./Docs/1_Phases-and-Progress.md)
+- [Design Philosophy](./Docs/2_Design-Philosophy.md)
+- [Architecture and Dependencies](./Docs/3_Architecture-and-Dependencies.md)
 
 And over time, it'll have more!
 

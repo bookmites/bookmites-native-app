@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Modal, Pressable, StyleSheet, View, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { colors, spacing } from "@/design/tokens";
+import { colors, spacing } from "@/const/tokens";
 
 type CardModalProps = {
   visible: boolean;

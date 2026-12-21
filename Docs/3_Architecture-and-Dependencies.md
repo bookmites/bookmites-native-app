@@ -16,7 +16,7 @@ FOSS mobile reader for epub2/epub3, text-first (images OK; rich media not a prio
 **React Native** with **Expo** (managed workflow + **development builds**). Day-to-day work is Metro + Fast Refresh on a custom dev client. *(Readium forced the dev build; since [007](../02_Tickets/007_In-house-epub-reader.md) every native dependency ships in Expo Go, but we keep the dev-client workflow.)*
 
 #### Code layout
-Application code under `03_App/mobile/src/`: **`features/`** (library, reader, …), **`components/ui/`**, **`services/`**, **`db/`**, **`design/`**. Product screens and hooks live in features; shared UI is product-agnostic. **Features do not import the epub engine or the reader WebView directly.**
+Application code under `03_App/mobile/src/`: **`features/`** (library, reader, …), **`components/ui/`**, **`services/`**, **`db/`**, **`const/`**. Product screens and hooks live in features; shared UI is product-agnostic. **Features do not import the epub engine or the reader WebView directly.**
 
 #### Epub engine
 **In-house engine** ([007](../02_Tickets/007_In-house-epub-reader.md)) in `services/epub/`: OPF/spine parsing, **CFIs**, DOM selectors, and **refcodes** (`core/`, from the original Bookmites web implementation), rendered by a **`react-native-webview`** that loads one extracted spine document at a time with our injected reader bundle (`injected/`). Replaced **Readium** (`react-native-readium`), whose paginated selection handles flickered on Android ([006.1](../02_Tickets/006.1_Highlight-bug-spike.md)). Layout is **continuous scroll per spine document** for now; a CSS-column pagination manager is ported and ready to wire later.
@@ -82,7 +82,7 @@ In-app AI and BYOK, book companion/skill files, opt-in cloud backup, import dedu
 
 *Import rule (high level):* `components/ui` → no imports from `features/`; `features/*` → may use `ui`, `services`, `db`; `services/` and `db/` → do not import from `features/` or UI.
 
-*Sketch (details TBD):* `03_App/mobile/src/` → `components/ui/`, `features/library/`, `features/reader/`, …, `services/`, `db/`, `design/`.
+*Sketch (details TBD):* `03_App/mobile/src/` → `components/ui/`, `features/library/`, `features/reader/`, …, `services/`, `db/`, `const/`.
 
 
 -------------------------------------------------------

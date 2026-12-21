@@ -2,7 +2,7 @@ import type { PropsWithChildren } from "react";
 import { StyleSheet, View } from "react-native";
 import { SafeAreaView, type Edge } from "react-native-safe-area-context";
 
-import { colors, spacing } from "@/design/tokens";
+import { colors, spacing } from "@/const/tokens";
 
 const DEFAULT_SAFE_AREA_EDGES: Edge[] = ["top", "bottom", "left", "right"];
 

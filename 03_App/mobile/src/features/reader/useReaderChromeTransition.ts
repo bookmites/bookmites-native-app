@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
 
-import { readerChromeTransitionMs } from "@/design/tokens";
+import { readerChromeTransitionMs } from "@/const/tokens";
 
 import type { ReaderChromeMode } from "./useReaderChromeMode";
 

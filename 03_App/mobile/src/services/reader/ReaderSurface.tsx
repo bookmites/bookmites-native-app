@@ -18,7 +18,7 @@ import {
   colors,
   readerContentPaddingHorizontal,
   readerContentPaddingVertical,
-} from "@/design/tokens";
+} from "@/const/tokens";
 import {
   cfiFromBodyAddress,
   parseCfiLocation,

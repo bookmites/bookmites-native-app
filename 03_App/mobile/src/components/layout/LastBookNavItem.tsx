@@ -14,7 +14,7 @@ import {
   globalNavLastCoverShadow,
   globalNavLastCoverSlotWidthRatio,
   spacing,
-} from "@/design/tokens";
+} from "@/const/tokens";
 
 const COVER_ASPECT = BOOK_COVER_HEIGHT / BOOK_COVER_WIDTH;
 

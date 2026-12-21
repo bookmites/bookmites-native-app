@@ -11,7 +11,7 @@ import {
   readerSectionBarMaxHeight,
   readerToolbarMaxHeight,
   spacing,
-} from "@/design/tokens";
+} from "@/const/tokens";
 import {
   ReaderSurface,
   isReaderFontFamily,

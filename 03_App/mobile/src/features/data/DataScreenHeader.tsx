@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { IconButton } from "@/components/ui/IconButton";
-import { spacing } from "@/design/tokens";
+import { spacing } from "@/const/tokens";
 
 type DataScreenHeaderProps = {
   onOpenActions: () => void;

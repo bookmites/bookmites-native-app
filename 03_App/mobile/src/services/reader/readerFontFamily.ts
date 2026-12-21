@@ -1,4 +1,4 @@
-import { colors } from "@/design/tokens";
+import { colors } from "@/const/tokens";
 
 import type { ReaderFontSizeTier } from "./readerFontSizeTier";
 import { readerFontSizePx } from "./readerFontSizeTier";

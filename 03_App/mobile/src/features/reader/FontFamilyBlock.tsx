@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { SelectButtonRow } from "@/components/ui/selectbutton";
-import { spacing } from "@/design/tokens";
+import { spacing } from "@/const/tokens";
 import {
   READER_FONT_FAMILIES,
   READER_FONT_FAMILY_LABELS,

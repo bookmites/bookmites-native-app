@@ -6,7 +6,7 @@ import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
 import { Screen } from "@/components/ui/Screen";
 import { ReaderSettingsModal } from "@/features/reader/ReaderSettingsModal";
-import { spacing } from "@/design/tokens";
+import { spacing } from "@/const/tokens";
 import {
   isReaderFontFamily,
   isReaderFontSizeTier,
