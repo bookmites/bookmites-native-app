@@ -1,6 +1,7 @@
 import { Image, StyleSheet, View } from "react-native";
 
-import { colors } from "@/const/tokens";
+import { color } from "@/const/color";
+import { radius } from "@/const/layout";
 
 import { useBookCoverUri } from "./useBookCoverUri";
 
@@ -25,13 +26,13 @@ const styles = StyleSheet.create({
   placeholder: {
     width: BOOK_COVER_WIDTH,
     height: BOOK_COVER_HEIGHT,
-    borderRadius: 4,
-    backgroundColor: colors.border,
+    borderRadius: radius.sm,
+    backgroundColor: color.light.background.neutral.subtle.pressed,
   },
   image: {
     width: BOOK_COVER_WIDTH,
     height: BOOK_COVER_HEIGHT,
-    borderRadius: 4,
-    backgroundColor: colors.border,
+    borderRadius: radius.sm,
+    backgroundColor: color.light.background.neutral.subtle.pressed,
   },
 });

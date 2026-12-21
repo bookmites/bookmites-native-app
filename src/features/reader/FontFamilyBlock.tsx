@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { SelectButtonRow } from "@/components/ui/selectbutton";
-import { spacing } from "@/const/tokens";
+import { space } from "@/const/layout";
 import {
   READER_FONT_FAMILIES,
   READER_FONT_FAMILY_LABELS,
@@ -42,7 +42,7 @@ export function FontFamilyBlock({ fontFamily, onFontFamilyChange }: FontFamilyBl
 
 const styles = StyleSheet.create({
   block: {
-    gap: spacing.md,
+    gap: space.md,
   },
   label: {
     fontWeight: "600",

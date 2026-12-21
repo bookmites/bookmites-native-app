@@ -3,7 +3,8 @@ import { ActivityIndicator, FlatList, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import type { BookRow } from "@/db/schema";
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 
 import { BookLI } from "./BookLI";
 
@@ -25,7 +26,7 @@ export function BookList({
   if (loading) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator color={colors.accent} />
+        <ActivityIndicator color={color.light.icon.brand.bold.default} />
       </View>
     );
   }
@@ -71,6 +72,6 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     textAlign: "center",
-    marginBottom: spacing.lg,
+    marginBottom: space.lg,
   },
 });

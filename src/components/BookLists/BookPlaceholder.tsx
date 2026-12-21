@@ -1,6 +1,7 @@
 import { StyleSheet, View } from "react-native";
 
-import { bookCoverBorderRadius, colors } from "@/const/tokens";
+import { color } from "@/const/color";
+import { radius } from "@/const/layout";
 
 import { BOOK_COVER_HEIGHT, BOOK_COVER_WIDTH } from "./BookCoverThumbnail";
 
@@ -20,7 +21,7 @@ export function BookPlaceholder({
         {
           width,
           height,
-          borderRadius: bookCoverBorderRadius,
+          borderRadius: radius.sm,
         },
       ]}
       accessibilityElementsHidden
@@ -31,6 +32,6 @@ export function BookPlaceholder({
 
 const styles = StyleSheet.create({
   fill: {
-    backgroundColor: colors.bookPlaceholder,
+    backgroundColor: color.light.background.neutral.bold.default,
   },
 });

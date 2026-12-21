@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 
-import { spacing } from "@/const/tokens";
+import { space } from "@/const/layout";
 import type { ReaderFontFamily, ReaderFontSizeTier } from "@/services";
 
 import { FontFamilyBlock } from "./FontFamilyBlock";
@@ -29,6 +29,6 @@ export function ReaderSettings({
 
 const styles = StyleSheet.create({
   root: {
-    gap: spacing.lg,
+    gap: space.lg,
   },
 });

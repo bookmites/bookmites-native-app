@@ -2,7 +2,8 @@ import { Ionicons } from "@expo/vector-icons";
 import type { ComponentProps } from "react";
 import { Pressable, StyleSheet } from "react-native";
 
-import { colors, spacing } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space } from "@/const/layout";
 
 type IconButtonProps = {
   accessibilityLabel: string;
@@ -16,7 +17,7 @@ export function IconButton({
   accessibilityLabel,
   icon,
   onPress,
-  iconColor = colors.textPrimary,
+  iconColor = color.light.icon.neutral.bold.default,
   size = 24,
   disabled,
 }: IconButtonProps) {
@@ -39,7 +40,7 @@ export function IconButton({
 
 const styles = StyleSheet.create({
   base: {
-    padding: spacing.sm,
+    padding: space.sm,
   },
   pressed: {
     opacity: 0.6,

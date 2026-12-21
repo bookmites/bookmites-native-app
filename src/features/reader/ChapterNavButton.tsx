@@ -2,12 +2,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
-import {
-  chapterNavButtonBorderRadius,
-  chapterNavButtonShadow,
-  colors,
-  spacing,
-} from "@/const/tokens";
+import { color } from "@/const/color";
+import { elevation, radius, space } from "@/const/layout";
 
 type ChapterNavButtonProps = {
   direction: "previous" | "next";
@@ -28,7 +24,7 @@ export function ChapterNavButton({ direction, chapterTitle, onPress }: ChapterNa
       style={({ pressed }) => [styles.root, pressed && styles.pressed]}
     >
       {isPrevious ? (
-        <Ionicons name="chevron-back" size={24} color={colors.textSecondary} />
+        <Ionicons name="chevron-back" size={24} color={color.light.icon.neutral.subtle.default} />
       ) : null}
       <View style={styles.textBlock}>
         <AppText variant="uiCaption" tertiary>
@@ -39,7 +35,7 @@ export function ChapterNavButton({ direction, chapterTitle, onPress }: ChapterNa
         </AppText>
       </View>
       {!isPrevious ? (
-        <Ionicons name="chevron-forward" size={24} color={colors.textSecondary} />
+        <Ionicons name="chevron-forward" size={24} color={color.light.icon.neutral.subtle.default} />
       ) : null}
     </Pressable>
   );
@@ -50,18 +46,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 14,
-    marginHorizontal: spacing.md,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.sm,
-    borderRadius: chapterNavButtonBorderRadius,
-    backgroundColor: colors.backgroundTertiary,
+    marginHorizontal: space.md,
+    paddingVertical: space.md,
+    paddingHorizontal: space.sm,
+    borderRadius: radius.md,
+    backgroundColor: color.light.background.neutral.subtle.default,
     borderWidth: 1,
-    borderColor: colors.borderTertiary,
-    shadowColor: chapterNavButtonShadow.color,
-    shadowOffset: chapterNavButtonShadow.offset,
-    shadowOpacity: chapterNavButtonShadow.opacity,
-    shadowRadius: chapterNavButtonShadow.radius,
-    elevation: chapterNavButtonShadow.elevation,
+    borderColor: color.light.border.neutral.subtle.default,
+    ...elevation.sm,
   },
   pressed: {
     opacity: 0.85,

@@ -1,4 +1,4 @@
-import { colors } from "@/const/tokens";
+import { color } from "@/const/color";
 
 import type { ReaderFontSizeTier } from "./readerFontSizeTier";
 import { readerFontSizePx } from "./readerFontSizeTier";
@@ -40,13 +40,13 @@ export function buildReaderCss(
 ${fontFaceCss}
 html {
   font-size: ${readerFontSizePx(tier)}px !important;
-  background-color: ${colors.background} !important;
+  background-color: ${color.light.background.neutral.subtlest.default} !important;
 }
 body {
   font-family: ${stack} !important;
   font-size: 1rem !important;
   line-height: 1.6;
-  color: ${colors.textPrimary};
+  color: ${color.light.text.neutral.bold.default};
   background-color: transparent !important;
   overflow-wrap: break-word;
 }

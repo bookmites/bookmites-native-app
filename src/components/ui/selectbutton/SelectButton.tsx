@@ -2,7 +2,8 @@ import type { PressableProps } from "react-native";
 import { Pressable, StyleSheet } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
-import { colors, spacing, typography } from "@/const/tokens";
+import { color } from "@/const/color";
+import { space, radius, text } from "@/const/layout";
 
 type SelectButtonProps = PressableProps & {
   label: string;
@@ -34,32 +35,32 @@ export function SelectButton({ label, selected = false, style, ...rest }: Select
 
 const styles = StyleSheet.create({
   base: {
-    borderRadius: 8,
+    borderRadius: radius.md,
     borderWidth: 1,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingHorizontal: space.md,
+    paddingVertical: space.sm,
     minWidth: 52,
     alignItems: "center",
   },
   selected: {
-    backgroundColor: colors.accent,
-    borderColor: colors.accent,
+    backgroundColor: color.light.background.brand.bold.selected,
+    borderColor: color.light.border.brand.bold.selected,
   },
   unselected: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
+    backgroundColor: color.light.background.neutral.subtlest.default,
+    borderColor: color.light.border.neutral.subtle.default,
   },
   pressed: {
     opacity: 0.9,
   },
   label: {
-    fontWeight: typography.body.fontWeight,
+    fontWeight: text.body.md.fontWeight,
   },
   labelSelected: {
-    color: colors.surface,
+    color: color.light.text.inverse.bold.default,
     fontWeight: "600",
   },
   labelUnselected: {
-    color: colors.textPrimary,
+    color: color.light.text.neutral.bold.default,
   },
 });

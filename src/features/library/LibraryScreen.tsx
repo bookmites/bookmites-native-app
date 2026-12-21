@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { Screen } from "@/components/ui/Screen";
-import { spacing } from "@/const/tokens";
+import { space } from "@/const/layout";
 
 export function LibraryScreen() {
   return (
@@ -20,6 +20,6 @@ export function LibraryScreen() {
 const styles = StyleSheet.create({
   content: {
     flex: 1,
-    gap: spacing.md,
+    gap: space.md,
   },
 });

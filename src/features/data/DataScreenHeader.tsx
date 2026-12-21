@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { IconButton } from "@/components/ui/IconButton";
-import { spacing } from "@/const/tokens";
+import { space } from "@/const/layout";
 
 type DataScreenHeaderProps = {
   onOpenActions: () => void;
@@ -29,8 +29,8 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: spacing.sm,
-    gap: spacing.sm,
+    marginBottom: space.sm,
+    gap: space.sm,
   },
   title: {
     flex: 1,

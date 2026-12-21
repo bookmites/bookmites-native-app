@@ -10,7 +10,10 @@ import {
   type SharedValue,
 } from "react-native-reanimated";
 
-import { chapterNavOverscrollMinTopPx, chapterNavOverscrollRevealPx } from "@/const/tokens";
+import {
+  chapterNavOverscrollRevealPx,
+  chapterNavOverscrollMinTopPx,
+} from "@/services/reader/readerLayoutConstants";
 
 import { applyChapterNavDelta } from "./chapterNavProgressMath";
 

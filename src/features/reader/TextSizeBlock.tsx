@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { SelectButtonRow } from "@/components/ui/selectbutton";
-import { spacing } from "@/const/tokens";
+import { space } from "@/const/layout";
 import {
   READER_FONT_SIZE_LABELS,
   READER_FONT_SIZE_TIERS,
@@ -42,7 +42,7 @@ export function TextSizeBlock({ tier, onTierChange }: TextSizeBlockProps) {
 
 const styles = StyleSheet.create({
   block: {
-    gap: spacing.md,
+    gap: space.md,
   },
   label: {
     fontWeight: "600",
