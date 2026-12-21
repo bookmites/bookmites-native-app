@@ -1,6 +1,6 @@
 # `services/epub` — the in-house epub engine
 
-Replaced Readium in [ticket 007](../../../../../02_Tickets/007_In-house-epub-reader.md). The core is the original Bookmites
+Replaced Readium in [ticket 007](../../../02_Tickets/007_In-house-epub-reader.md). The core is the original Bookmites
 implementation (Bookmites web demo), with fixes merged from its later `tools-domain` copy.
 Bible-specific logic from that copy (verse selection, refs, footnotes, Bible TOC) is intentionally not included.
 

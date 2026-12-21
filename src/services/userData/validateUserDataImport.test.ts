@@ -7,7 +7,7 @@ import { parseUserDataJsonText, validateUserDataImport } from "./validateUserDat
 
 const samplePath = join(
   __dirname,
-  "../../../../../99_Misc/2026.12.15_Ticket-013_JSON-Checks/bookmites-UserData_20261215-171300.JSON",
+  "../../../docs/misc/2026.12.15_Ticket-013_JSON-Checks/bookmites-UserData_20261215-171300.JSON",
 );
 
 function loadSample(): unknown {

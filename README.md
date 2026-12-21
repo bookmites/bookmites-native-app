@@ -50,12 +50,46 @@ Good quality AI depends on the system prompts that shape it. For a consumer for-
 --------------------------------------------------
 We'll write a full mission statement and overview of our app later. 
 
-In the meantime, you can check out a [brief overview on our overview page](./Docs/0_Bookmite-Reader.md).
+In the meantime, you can check out a [brief overview on our overview page](./docs/0_Bookmite-Reader.md).
 
-In fact, the [Product Requirements Document and Guidelines Folder](./Docs/) has a lot of our structural documentation, including:
-- [Phases and Progress](./Docs/1_Phases-and-Progress.md)
-- [Design Philosophy](./Docs/2_Design-Philosophy.md)
-- [Architecture and Dependencies](./Docs/3_Architecture-and-Dependencies.md)
+In fact, the [Product Requirements Document and Guidelines Folder](./docs/) has a lot of our structural documentation, including:
+- [Phases and Progress](./docs/1_Phases-and-Progress.md)
+- [Design Philosophy](./docs/2_Design-Philosophy.md)
+- [Architecture and Dependencies](./docs/3_Architecture-and-Dependencies.md)
 
 And over time, it'll have more!
+
+
+## **Development**
+--------------------------------------------------
+Bookmite Reader is an Expo **development build** app for Android-first epub reading. The reader is an in-house engine rendered in a `react-native-webview`.
+
+### Layout
+
+| Path | Role |
+|------|------|
+| `app/` | Expo Router routes only — delegate to `src/features` |
+| `src/features/` | Library, reader screens |
+| `src/components/ui/` | Shared presentational UI |
+| `src/services/` | Adapters and non-UI logic; `services/epub/` is the epub engine ([README](src/services/epub/README.md)) |
+| `src/db/` | SQLite / Drizzle (`books`, `reading_progress`, `book_quotes`, `reader_global_settings`); rules in [Schema and paths](docs/4.1_Schema-and-Paths.md) |
+| `src/const/` | Tokens (colors, spacing, typography) |
+| `docs/` | Product requirements and guidelines |
+
+### Commands
+
+From the repo root:
+
+```bash
+npm install            # also builds the reader WebView bundle
+npx expo run:android   # first run generates android/ and installs dev client
+npm start              # Metro (after dev client is installed)
+npm test               # Jest: epub engine (CFI, selector, refcodes, extraction rules)
+npm run typecheck
+npm run watch:reader   # rebuild the WebView bundle on change while working on services/epub/injected
+```
+
+The WebView bundle (`src/services/epub/injected/generated/`) is generated and gitignored; `npm install`, `npm start`, `npm run android|ios` and `npm run typecheck` rebuild it. Changes to `injected/` or `core/display/` need a bundle rebuild and a reader reopen (not Fast Refresh).
+
+JDK **17** and `ANDROID_HOME` must be set in the shell.
 

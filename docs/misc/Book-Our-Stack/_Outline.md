@@ -19,7 +19,7 @@ This book...
 This book is written in an objective, narrative, non-fiction style. It is not overly verbose, but it is thourough in its explanations. 
 
 ## What is this book about?
-Read: [Bookmite Reader Overview](../../Docs/0_Bookmite-Reader.md)
+Read: [Bookmite Reader Overview](../../0_Bookmite-Reader.md)
 It is an overview of the technologies that will be used in the Bookmites App. It gives an overview, then walks the stack - discussing the different components and what they do. It describes what things are (what is React Native, how is it different from React Web, etc... what role does it play...). It also discusses processes like "building" the app, why we have to use things like Android Studio / Expo, etc... (what are these things actually for?)
 
 ## **Each chapter is a markdown file**
@@ -62,7 +62,7 @@ What an APK is; debug vs release; signing in plain language. Gradle as orchestra
 *Pitfalls:* confusing min vs target SDK; storage/WebView myths when you are using Readium natively.
 
 **2.3 — How the repo is organized (features, services, db)** (~5 pages)  
-Walk `03_App/mobile/src/` structure: `features/` (library, reader), `components/ui/`, `services/`, `db/`, `const/`. Import rules in plain language. Why the reader adapter lives in `services/` and UI does not call Readium directly. Hooks beside screens.  
+Walk `src/` structure: `features/` (library, reader), `components/ui/`, `services/`, `db/`, `const/`. Import rules in plain language. Why the reader adapter lives in `services/` and UI does not call Readium directly. Hooks beside screens.  
 *Key vocabulary:* feature, service, adapter, hook, design tokens.  
 *Pitfalls:* god folders; putting SQLite or Readium calls inside shared buttons.
 
