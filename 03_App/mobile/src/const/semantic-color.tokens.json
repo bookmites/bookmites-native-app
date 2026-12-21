@@ -1,0 +1,490 @@
+{
+  "color": {
+    "background": {
+      "neutral": {
+        "subtlest": {
+          "default": {
+            "$value": "{color.base.white}",
+            "$type": "color",
+            "$description": "Main reading surface and screen background \u00b7 text.neutral.bold.default on it 16.33:1"
+          },
+          "pressed": {
+            "$value": "{color.grey.50}",
+            "$type": "color",
+            "$description": "Pressed list rows on the main surface \u00b7 text.neutral.bold.default on it 15.44:1"
+          }
+        },
+        "subtle": {
+          "default": {
+            "$value": "{color.grey.50}",
+            "$type": "color",
+            "$description": "Cards, sheets and grouped lists \u00b7 text.neutral.bold.default on it 15.44:1"
+          },
+          "pressed": {
+            "$value": "{color.grey.100}",
+            "$type": "color",
+            "$description": "Pressed cards and secondary buttons \u00b7 text.neutral.bold.default on it 14.34:1"
+          },
+          "disabled": {
+            "$value": "{color.grey.100}",
+            "$type": "color",
+            "$description": "Disabled secondary buttons and inputs \u00b7 contrast exempt"
+          }
+        },
+        "bold": {
+          "default": {
+            "$value": "{color.grey.800}",
+            "$type": "color",
+            "$description": "Snackbars and tooltips \u00b7 text.inverse.bold.default on it 12.38:1"
+          },
+          "pressed": {
+            "$value": "{color.grey.900}",
+            "$type": "color",
+            "$description": "Pressed snackbar actions \u00b7 text.inverse.bold.default on it 16.33:1"
+          }
+        }
+      },
+      "brand": {
+        "subtlest": {
+          "default": {
+            "$value": "{color.teal.50}",
+            "$type": "color",
+            "$description": "Brand-tinted sections such as reading goals \u00b7 text.neutral.bold.default on it 15.06:1"
+          }
+        },
+        "subtle": {
+          "default": {
+            "$value": "{color.teal.100}",
+            "$type": "color",
+            "$description": "Tonal buttons \u00b7 text.neutral.bold.default on it 12.77:1"
+          },
+          "pressed": {
+            "$value": "{color.teal.200}",
+            "$type": "color",
+            "$description": "Pressed tonal buttons \u00b7 text.neutral.bold.default on it 8.68:1"
+          },
+          "selected": {
+            "$value": "{color.teal.100}",
+            "$type": "color",
+            "$description": "Selected chips, tabs and list rows \u00b7 text.neutral.bold.default on it 12.77:1"
+          }
+        },
+        "bold": {
+          "default": {
+            "$value": "{color.teal.600}",
+            "$type": "color",
+            "$description": "Primary buttons \u00b7 text.inverse.bold.default on it 5.28:1"
+          },
+          "pressed": {
+            "$value": "{color.teal.700}",
+            "$type": "color",
+            "$description": "Pressed primary buttons \u00b7 text.inverse.bold.default on it 8.68:1"
+          },
+          "selected": {
+            "$value": "{color.teal.700}",
+            "$type": "color",
+            "$description": "Toggles and segmented controls when on \u00b7 text.inverse.bold.default on it 8.68:1"
+          },
+          "disabled": {
+            "$value": "{color.grey.200}",
+            "$type": "color",
+            "$description": "Disabled primary buttons \u00b7 contrast exempt"
+          }
+        }
+      },
+      "accent": {
+        "subtle": {
+          "default": {
+            "$value": "{color.pink.100}",
+            "$type": "color",
+            "$description": "Highlighted passages in the reader \u00b7 text.neutral.bold.default on it 13.34:1"
+          },
+          "pressed": {
+            "$value": "{color.pink.200}",
+            "$type": "color",
+            "$description": "Pressed highlighted passages \u00b7 text.neutral.bold.default on it 9.46:1"
+          },
+          "selected": {
+            "$value": "{color.pink.200}",
+            "$type": "color",
+            "$description": "Highlight being edited or shared \u00b7 text.neutral.bold.default on it 9.46:1"
+          }
+        }
+      },
+      "info": {
+        "subtle": {
+          "default": {
+            "$value": "{color.blue.100}",
+            "$type": "color",
+            "$description": "Info banners \u00b7 text.neutral.bold.default on it 13.48:1"
+          }
+        },
+        "bold": {
+          "default": {
+            "$value": "{color.blue.700}",
+            "$type": "color",
+            "$description": "Info badges \u00b7 text.inverse.bold.default on it 8.65:1"
+          }
+        }
+      },
+      "success": {
+        "subtle": {
+          "default": {
+            "$value": "{color.green.100}",
+            "$type": "color",
+            "$description": "Success banners \u00b7 text.neutral.bold.default on it 14.06:1"
+          }
+        },
+        "bold": {
+          "default": {
+            "$value": "{color.green.700}",
+            "$type": "color",
+            "$description": "Success badges and toasts \u00b7 text.inverse.bold.default on it 7.20:1"
+          }
+        }
+      },
+      "warning": {
+        "subtle": {
+          "default": {
+            "$value": "{color.yellow.100}",
+            "$type": "color",
+            "$description": "Warning banners \u00b7 text.neutral.bold.default on it 14.49:1"
+          }
+        },
+        "bold": {
+          "default": {
+            "$value": "{color.yellow.500}",
+            "$type": "color",
+            "$description": "Bold warning badges and banners \u00b7 text.warning.inverse on it 8.78:1"
+          }
+        }
+      },
+      "danger": {
+        "subtle": {
+          "default": {
+            "$value": "{color.red.100}",
+            "$type": "color",
+            "$description": "Error banners \u00b7 text.neutral.bold.default on it 13.55:1"
+          }
+        },
+        "bold": {
+          "default": {
+            "$value": "{color.red.700}",
+            "$type": "color",
+            "$description": "Destructive buttons \u00b7 text.inverse.bold.default on it 8.30:1"
+          },
+          "pressed": {
+            "$value": "{color.red.900}",
+            "$type": "color",
+            "$description": "Pressed destructive buttons \u00b7 text.inverse.bold.default on it 15.08:1"
+          },
+          "disabled": {
+            "$value": "{color.grey.200}",
+            "$type": "color",
+            "$description": "Disabled destructive buttons \u00b7 contrast exempt"
+          }
+        }
+      }
+    },
+    "text": {
+      "neutral": {
+        "bold": {
+          "default": {
+            "$value": "{color.grey.900}",
+            "$type": "color",
+            "$description": "Body, reading and heading text \u00b7 16.33:1 on main reading bg, 15.44:1 on card bg (min 4.5:1)"
+          }
+        },
+        "subtle": {
+          "default": {
+            "$value": "{color.grey.700}",
+            "$type": "color",
+            "$description": "Secondary text and unselected tab labels \u00b7 8.24:1 on main reading bg, 7.78:1 on card bg (min 4.5:1)"
+          },
+          "disabled": {
+            "$value": "{color.grey.400}",
+            "$type": "color",
+            "$description": "Disabled labels \u00b7 contrast exempt"
+          }
+        },
+        "subtlest": {
+          "default": {
+            "$value": "{color.grey.500}",
+            "$type": "color",
+            "$description": "Placeholders and timestamps only \u00b7 3.87:1 on main reading bg, 3.66:1 on card bg (min 3:1)"
+          }
+        }
+      },
+      "brand": {
+        "bold": {
+          "default": {
+            "$value": "{color.teal.700}",
+            "$type": "color",
+            "$description": "Links and text buttons \u00b7 8.68:1 on main reading bg, 8.21:1 on card bg (min 4.5:1)"
+          },
+          "pressed": {
+            "$value": "{color.teal.800}",
+            "$type": "color",
+            "$description": "Pressed links and text buttons \u00b7 12.32:1 on main reading bg, 11.65:1 on card bg (min 4.5:1)"
+          },
+          "selected": {
+            "$value": "{color.teal.700}",
+            "$type": "color",
+            "$description": "Selected tab and chip labels \u00b7 8.68:1 on main reading bg, 8.21:1 on card bg (min 4.5:1)"
+          }
+        }
+      },
+      "accent": {
+        "bold": {
+          "default": {
+            "$value": "{color.pink.700}",
+            "$type": "color",
+            "$description": "Bookmark and saved-passage labels \u00b7 7.47:1 on main reading bg, 7.06:1 on card bg (min 4.5:1)"
+          }
+        }
+      },
+      "info": {
+        "bold": {
+          "default": {
+            "$value": "{color.blue.700}",
+            "$type": "color",
+            "$description": "Info messages \u00b7 8.65:1 on main reading bg, 8.18:1 on card bg (min 4.5:1)"
+          }
+        }
+      },
+      "success": {
+        "bold": {
+          "default": {
+            "$value": "{color.green.700}",
+            "$type": "color",
+            "$description": "Success messages \u00b7 7.20:1 on main reading bg, 6.81:1 on card bg (min 4.5:1)"
+          }
+        }
+      },
+      "warning": {
+        "bold": {
+          "default": {
+            "$value": "{color.yellow.700}",
+            "$type": "color",
+            "$description": "Warning messages \u00b7 5.12:1 on main reading bg, 4.84:1 on card bg (min 4.5:1)"
+          }
+        },
+        "inverse": {
+          "default": {
+            "$value": "{color.grey.900}",
+            "$type": "color",
+            "$description": "Text on bold warning backgrounds \u00b7 8.78:1 on background.warning.bold (min 4.5:1)"
+          }
+        }
+      },
+      "danger": {
+        "bold": {
+          "default": {
+            "$value": "{color.red.700}",
+            "$type": "color",
+            "$description": "Error messages and validation text \u00b7 8.30:1 on main reading bg, 7.85:1 on card bg (min 4.5:1)"
+          }
+        }
+      },
+      "inverse": {
+        "bold": {
+          "default": {
+            "$value": "{color.base.white}",
+            "$type": "color",
+            "$description": "Text on bold backgrounds \u00b7 lowest 5.28:1 (on brand.bold.default, min 4.5:1)"
+          }
+        }
+      }
+    },
+    "icon": {
+      "neutral": {
+        "bold": {
+          "default": {
+            "$value": "{color.grey.900}",
+            "$type": "color",
+            "$description": "Primary icons such as reader controls \u00b7 lowest 15.44:1 (on neutral.subtle.default, min 3:1)"
+          }
+        },
+        "subtle": {
+          "default": {
+            "$value": "{color.grey.600}",
+            "$type": "color",
+            "$description": "Secondary icons and unselected tab icons \u00b7 lowest 5.23:1 (on neutral.subtle.default, min 3:1)"
+          },
+          "disabled": {
+            "$value": "{color.grey.400}",
+            "$type": "color",
+            "$description": "Disabled icons \u00b7 contrast exempt"
+          }
+        }
+      },
+      "brand": {
+        "bold": {
+          "default": {
+            "$value": "{color.teal.600}",
+            "$type": "color",
+            "$description": "Brand icons and icon buttons \u00b7 lowest 4.99:1 (on neutral.subtle.default, min 3:1)"
+          },
+          "pressed": {
+            "$value": "{color.teal.700}",
+            "$type": "color",
+            "$description": "Pressed icon buttons \u00b7 lowest 8.21:1 (on neutral.subtle.default, min 3:1)"
+          },
+          "selected": {
+            "$value": "{color.teal.700}",
+            "$type": "color",
+            "$description": "Selected tab icons \u00b7 lowest 8.21:1 (on neutral.subtle.default, min 3:1)"
+          }
+        }
+      },
+      "accent": {
+        "bold": {
+          "default": {
+            "$value": "{color.pink.500}",
+            "$type": "color",
+            "$description": "Bookmark and highlight icons \u00b7 lowest 3.57:1 (on neutral.subtle.default, min 3:1)"
+          },
+          "pressed": {
+            "$value": "{color.pink.700}",
+            "$type": "color",
+            "$description": "Pressed bookmark and highlight icons \u00b7 lowest 7.06:1 (on neutral.subtle.default, min 3:1)"
+          }
+        }
+      },
+      "info": {
+        "bold": {
+          "default": {
+            "$value": "{color.blue.500}",
+            "$type": "color",
+            "$description": "Info icons \u00b7 lowest 3.35:1 (on info.subtle.default, min 3:1)"
+          }
+        }
+      },
+      "success": {
+        "bold": {
+          "default": {
+            "$value": "{color.green.700}",
+            "$type": "color",
+            "$description": "Success icons \u00b7 lowest 6.20:1 (on success.subtle.default, min 3:1)"
+          }
+        }
+      },
+      "warning": {
+        "bold": {
+          "default": {
+            "$value": "{color.yellow.700}",
+            "$type": "color",
+            "$description": "Warning icons \u00b7 lowest 4.54:1 (on warning.subtle.default, min 3:1)"
+          }
+        },
+        "inverse": {
+          "default": {
+            "$value": "{color.grey.900}",
+            "$type": "color",
+            "$description": "Icons on bold warning backgrounds \u00b7 8.78:1 on background.warning.bold (min 3:1)"
+          }
+        }
+      },
+      "danger": {
+        "bold": {
+          "default": {
+            "$value": "{color.red.700}",
+            "$type": "color",
+            "$description": "Error icons \u00b7 lowest 6.89:1 (on danger.subtle.default, min 3:1)"
+          }
+        }
+      },
+      "inverse": {
+        "bold": {
+          "default": {
+            "$value": "{color.base.white}",
+            "$type": "color",
+            "$description": "Icons on bold backgrounds \u00b7 lowest 5.28:1 (on brand.bold.default, min 3:1)"
+          }
+        }
+      }
+    },
+    "border": {
+      "neutral": {
+        "subtle": {
+          "default": {
+            "$value": "{color.grey.200}",
+            "$type": "color",
+            "$description": "Dividers and card outlines (decorative) \u00b7 decorative, no contrast minimum"
+          },
+          "disabled": {
+            "$value": "{color.grey.300}",
+            "$type": "color",
+            "$description": "Disabled field outlines \u00b7 contrast exempt"
+          }
+        },
+        "bold": {
+          "default": {
+            "$value": "{color.grey.500}",
+            "$type": "color",
+            "$description": "Text field and checkbox outlines \u00b7 lowest 3.66:1 (on neutral.subtle.default, min 3:1)"
+          }
+        }
+      },
+      "brand": {
+        "bold": {
+          "default": {
+            "$value": "{color.teal.600}",
+            "$type": "color",
+            "$description": "Outlined buttons and focused fields \u00b7 lowest 4.99:1 (on neutral.subtle.default, min 3:1)"
+          },
+          "selected": {
+            "$value": "{color.teal.600}",
+            "$type": "color",
+            "$description": "Selected chip and card outlines \u00b7 lowest 4.99:1 (on neutral.subtle.default, min 3:1)"
+          }
+        }
+      },
+      "accent": {
+        "bold": {
+          "default": {
+            "$value": "{color.pink.500}",
+            "$type": "color",
+            "$description": "Highlight and bookmark markers \u00b7 lowest 3.57:1 (on neutral.subtle.default, min 3:1)"
+          }
+        }
+      },
+      "info": {
+        "subtle": {
+          "default": {
+            "$value": "{color.blue.300}",
+            "$type": "color",
+            "$description": "Info banner outlines (decorative) \u00b7 decorative, no contrast minimum"
+          }
+        }
+      },
+      "success": {
+        "subtle": {
+          "default": {
+            "$value": "{color.green.300}",
+            "$type": "color",
+            "$description": "Success banner outlines (decorative) \u00b7 decorative, no contrast minimum"
+          }
+        }
+      },
+      "warning": {
+        "subtle": {
+          "default": {
+            "$value": "{color.yellow.300}",
+            "$type": "color",
+            "$description": "Warning banner outlines (decorative) \u00b7 decorative, no contrast minimum"
+          }
+        }
+      },
+      "danger": {
+        "bold": {
+          "default": {
+            "$value": "{color.red.700}",
+            "$type": "color",
+            "$description": "Error field outlines \u00b7 lowest 7.85:1 (on neutral.subtle.default, min 3:1)"
+          }
+        }
+      }
+    }
+  }
+}
